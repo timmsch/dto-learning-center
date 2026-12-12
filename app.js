@@ -313,6 +313,7 @@
     const meta = [K.kurz];
     if (phaseVonUebung[nr]) meta.push(phasenName(phaseVonUebung[nr]));
     meta.push(K.klassenText[u.klasse]);
+    if (u.ref) meta.push("EASA: " + u.ref);
     tw.append(el("p", "detail-meta", meta.join(" · ")));
     kopf.append(tw);
     sec.append(kopf);
@@ -364,6 +365,7 @@
     const meta = ["Fluglehrer-Hinweise", K.kurz];
     if (phaseVonUebung[nr]) meta.push(phasenName(phaseVonUebung[nr]));
     if (f.dauer) meta.push(f.dauer);
+    if (u.ref) meta.push("EASA: " + u.ref);
     tw.append(el("p", "detail-meta", meta.join(" · ")));
     kopf.append(tw);
     sec.append(kopf);
