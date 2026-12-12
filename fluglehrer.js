@@ -13,7 +13,7 @@
 //   dauer    – Richtwert (optional)
 
 const FI_QUELLEN =
-  "In Anlehnung an: The Honourable Company of Air Pilots – EASA PPL(A) Instructor's Lesson Guide (2018), Teaching Stalling, Teaching Forced Landings (2022), Teaching Navigation (2021), Unusual Attitude and Spin Recognition and Recovery Training (2022); EASA AMC1 FCL.210.A. Eigene, gekürzte Bearbeitung.";
+  "In Anlehnung an: The Honourable Company of Air Pilots – EASA PPL(A) Instructor's Lesson Guide (2018), PPL(A) Training Programme SEP/TMG (2019), LAPL(A) and Upgrade Training Programme (2019), Teaching Stalling, Teaching Forced Landings (2022), Teaching Navigation (2021), Unusual Attitude and Spin Recognition and Recovery Training (2022); EASA AMC1 FCL.210.A. Eigene, gekürzte Bearbeitung.";
 
 const FI_GRUNDSAETZE = [
   {
@@ -51,6 +51,31 @@ const FI_GRUNDSAETZE = [
       "Location – nicht über aktiven Flugplätzen, Ortschaften, kontrolliertem Luftraum, Wolken oder Gefahrengebieten",
       "Lookout – Kontrollkurven (2 × 90° oder 1 × 180°); Lookout vor Kurvengenauigkeit",
       "Nach der Übung: FREDA-Check (Fuel, Radio, Engine, Direction/Kurskreisel, Altimeter)",
+    ],
+  },
+  {
+    titel: "Theorie-Kontrollpunkte (Empfehlung)",
+    punkte: [
+      "Vor dem ersten Alleinflug: Luftrecht und Funk – Prüfung bestanden oder interner Test auf gleichem Niveau.",
+      "Vor Alleinflügen außerhalb der Platzrunde: Betriebliche Verfahren, Meteorologie und Menschliches Leistungsvermögen.",
+      "Vor Allein-Navigationsflügen: Navigation; vor dem Allein-Dreiecksflug: Flugleistung und Flugplanung.",
+      "Vor der Empfehlung zur praktischen Prüfung: alle Theorieprüfungen bestanden.",
+      "Ergänzt die Tabelle „Erforderliche Theorie vor jeder Phase“ des DTO-Programms; maßgeblich bleibt das DTO-Programm.",
+    ],
+  },
+  {
+    titel: "Nach jedem Flug: TEM-Rückblick",
+    punkte: [
+      "Gemeinsam ein paar Minuten überlegen: Welche Bedrohungen, Fehler oder unerwünschten Flugzustände gab es? Wie gut wurden sie gemanagt? Was machen wir nächstes Mal anders?",
+      "Wo sinnvoll, eine Sicherheitsmeldung schreiben, damit andere in der DTO davon lernen.",
+    ],
+  },
+  {
+    titel: "LAPL(A)-Inhaber (Aufstieg zur PPL)",
+    punkte: [
+      "Verringerter Umfang nach Kapitel 1.3.4 des DTO-Programms: mind. 10 h Ausbildung, davon 4 h überwachter Alleinflug mit 2 h Allein-Überland und dem 150-NM-Dreiecksflug.",
+      "Schwerpunkt: Übungen 18 und 19 (Navigation inkl. Funknavigation, Instrumentenflug) sowie Wiederholung der übrigen Übungen auf Prüfungsniveau.",
+      "Theorie wurde in der LAPL-Ausbildung bereits abgelegt – Inhalte zu Instrumenten und Funknavigation trotzdem auffrischen.",
     ],
   },
   {
@@ -115,6 +140,7 @@ const FI = {
       "Beim Außencheck Fragen stellen („Was suchst du hier?“) statt nur zuzusehen.",
       "Masse und Schwerpunkt mit der echten Beladung des Tages rechnen lassen.",
       "Nachbereitung (Bordbuch, Flugbuch, Beanstandungen) genauso ernst nehmen wie die Vorbereitung.",
+      "Persönliche Vorbereitung früh zum Thema machen: Fit zum Fliegen? (Krankheit, Medikamente, Stress, Alkohol, Müdigkeit, Essen)",
     ],
     fehler: ["Kraftstoffprobe vergessen oder nicht bewertet", "Ölstand nicht geprüft oder Deckel nicht gesichert", "Kontrollschloss/Pitotabdeckung nicht entfernt"],
     tem: ["Mängel vor dem Flug ernst nehmen – „Im Zweifel nicht fliegen“ vorleben."],
@@ -185,6 +211,7 @@ const FI = {
       "Merksatz: Leistung + Fluglage = Flugleistung.",
       "Datum vorgeben (z. B. Höhe ± 100 ft, Kurs ± 10°) und den Schüler selbst korrigieren lassen.",
       "Den „langsamen, sicheren Reiseflug“ hier schon einführen – er wird später bei schlechtem Wetter und Sicherheitslandung gebraucht.",
+      "Reiseflugchecks (FREDA) ab dieser Lektion zur Routine machen.",
     ],
     fehler: ["Höhe wird mit Gas statt mit Fluglage korrigiert (und umgekehrt)", "Nach Änderungen nicht nachgetrimmt", "Kugel nicht in der Mitte"],
     tem: ["Grenzgeschwindigkeiten (VNO, VNE, VFE) im Blick", "Totwinkel – Lookout über und unter der Tragfläche."],
@@ -313,6 +340,8 @@ const FI = {
       "Beim Abfangen den Blick ans Pistenende lenken.",
       "Gleitanflug ist der Endteil der Notlandung – sauber üben zahlt sich in Übung 16 aus.",
       "Nach dem ersten Alleinflug alle Platzrundenarten auch allein üben lassen (flexibel gestalten).",
+      "Schlechtwetterplatzrunde und Einflugverfahren (auch Überkopf-Einflug, falls am Platz üblich) einplanen.",
+      "Seitenwind: persönliche Grenzen des Schülers besprechen und im Ausbildungsnachweis vermerken.",
     ],
     fehler: ["Zu hoch oder zu tief in den Endanflug", "Fahrt wird nicht gehalten", "Zu frühes oder zu spätes Abfangen", "Driften beim Aufsetzen", "Funk lenkt vom Fliegen ab"],
     tem: ["Verkehr in der Platzrunde: Abstand, Lookout, Hörbereitschaft; bei zu geringem Abstand verlängern oder durchstarten.", "Wirbelschleppen beachten.", "Springen oder Ballonieren bei der Landung: Durchstarten."],
@@ -383,6 +412,7 @@ const FI = {
       "Zielpunkt etwa ein Drittel ins Feld legen; Korrekturen über Richtung von Queranflug/Endanflug und Klappen.",
       "Feld nie aus den Augen verlieren; vor dem Wegdrehen Merkmale einprägen.",
       "Kritik positiv formulieren – es ist eine Übung im Urteilsvermögen.",
+      "Teilweiser Leistungsverlust: Restleistung nutzen, um eine gute Ausgangsposition zu erreichen – dann Gas raus und den Plan konsequent fliegen, statt mit Restleistung einen Flugplatz zu erzwingen.",
     ],
     fehler: ["Fahrt nicht gehalten (Gefahr Strömungsabriss)", "Feld aus den Augen verloren", "Rückenwindlandung", "Spätes Kurven im Endanflug mit Fahrtabfall", "Zu viel Zeit für Fehlersuche statt für den Plan"],
     tem: ["Motor regelmäßig anwärmen und Vergaservorwärmung konsequent nutzen – sonst wird aus der Übung ein echter Ausfall.", "Leitungen, militärische Tiefflieger, unmarkierte Landeplätze; Lärm und Tiere – Felder nicht zweimal pro Flug anfliegen.", "Nur freigegebene Übungsfelder; Abbruch in sicherer Höhe; Durchstarten unterhalb der Mindestflughöhe durch den Fluglehrer.", "Fluglehrer übernimmt anfangs Lookout, Funk, Motorpflege und Mindesthöhe – erst wenn das sitzt, simulierte Ausfälle im Alleinflug."],
@@ -395,6 +425,7 @@ const FI = {
       "Schlechtwetterkonfiguration (langsamer sicherer Reiseflug mit Klappen) fliegen.",
       "Feldwahl vom Schüler erarbeiten lassen (Wind, Oberfläche, Größe, Neigung, Tiere, Umgebung).",
       "Feld überfliegen und begutachten, Platzrunde und Anflug wie bei einer Kurzlandung; Abbruch in sicherer Höhe.",
+      "Das Air-Pilots-Programm sieht für TMG das Abstellen und Wiederanlassen im Flug vor – laut DTO-Programm ist das Abstellen des Triebwerks (auch bei TMG) in der PPL-Ausbildung nicht vorgesehen.",
     ],
     tipps: [
       "Die Übung als Erweiterung der Schlechtwetterplatzrunde darstellen.",
@@ -420,6 +451,7 @@ const FI = {
       "Erste Allein-Überlandstrecke vorher dual geflogen haben; Strecken mit klaren Merkmalen und wenig Luftraum wählen.",
       "Vor jedem Allein-Überlandflug schriftliches Briefing/Flugauftrag (DTO-Vorgabe) – auch das Debriefing so gründlich wie bei Dualflügen.",
       "Dreiecksflug (150 NM, 2 Landungen): fremde Plätze vorher möglichst dual angeflogen oder unproblematisch wählen.",
+      "Notfälle unterwegs einplanen: Ausweichen zum Ausweichflugplatz, Verlust der Bodensicht, Ausfall von Elektrik, Funk, Instrumenten oder Systemen.",
     ],
     fehler: ["Kopf zu lange in der Karte – Lookout und Fluggenauigkeit leiden", "Merkmal passend „gemacht“ statt sicher identifiziert", "Keine Grobfehlerkontrolle nach dem Kurswechsel", "Kraftstoff nicht mitgerechnet"],
     tem: ["Alleinflug-Wetterminima Überland laut DTO (Sicht ≥ 10 km, Wolken ≥ 2000 ft über höchstem Punkt).", "Luftraumverletzungen vermeiden – Lufträume auf der Karte markieren."],
@@ -455,6 +487,7 @@ const FI = {
       "Kurse fliegen, um die Anzeige zu erreichen – nicht der Nadel hinterherjagen.",
       "Funknavigation ergänzt die Sichtnavigation unter VFR – Lookout geht vor.",
       "Kann auf einem zugelassenen FSTD durchgeführt werden (max. 5 h insgesamt).",
+      "Inhalt richtet sich nach der Ausrüstung: CDI, HSI, RMI, bewegte Karte – nur trainieren, was im Flugzeug vorhanden ist.",
     ],
     fehler: ["Sender nicht identifiziert", "Kopf im Cockpit", "Blindes Vertrauen ins GPS"],
     tem: ["GNSS-Ausfall, leere Akkus, veraltete Datenbank – Plan B ist immer die Karte."],
@@ -477,3 +510,58 @@ const FI = {
     weiter: ["Kontrolle des Flugzeugs nur nach Instrumenten, 180°-Kurve auf Prüfungsniveau."],
   },
 };
+
+// Vorgeschlagene Lektionsfolge – Air-Pilots-Lektionen A1–A38, geordnet nach den Phasen des DTO-Programms.
+// Zeiten sind Richtwerte aus dem Air-Pilots-Programm (Dual/Solo), keine Mindestzeiten.
+const FI_LEKTIONEN = [
+  { phase: "Phase 1 · Basis-Flugübungen", lektionen: [
+    ["A1", "Einweisungsflug", "3, 1B", "0:30"],
+    ["A2", "Wirkung der Steuer 1", "1A, 4, 5A", "0:45"],
+    ["A3", "Wirkung der Steuer 2", "4, 5A, 5B", "0:45"],
+    ["A4", "Geradeaus- und Horizontalflug 1", "6", "0:45"],
+    ["A5", "Geradeaus- und Horizontalflug 2 (Fahrtwechsel, Klappen, langsamer sicherer Reiseflug)", "6, 10A, 12", "1:00"],
+    ["A6", "Steigen und Sinken 1, Kurven mit 30°", "7, 8, 9", "1:15"],
+    ["A7", "Steigen und Sinken 2 (Anflugkonfiguration, Durchstarten)", "7, 8", "1:15"],
+    ["A8", "Strömungsabriss 1", "10B", "1:00"],
+    ["A9", "Strömungsabriss 2 (Leistung, Klappen, Platzrunden-Szenarien)", "10B", "1:00"],
+    ["A19", "Trudelvermeidung – im DTO-Programm vor Progress Check A", "11", "0:45"],
+  ], check: "Progress Check A" },
+  { phase: "Phase 2 · Platzrundenflüge", lektionen: [
+    ["A10", "Platzrunden", "12, 13", "1:00"],
+    ["A11", "Platzrunden und Notfälle, Landung ohne Klappen, Gleitanflug", "12/13", "1:00"],
+    ["A16", "Seitenwindstart und -landung (wenn das Wetter passt)", "12, 13", "0:30"],
+    ["A17", "Kurz- und Weichfeldstart und -landung", "12, 13", "0:30"],
+    ["A18", "Steilkurven, Spiralsturz – im DTO-Programm vor Progress Check B", "15", "1:00"],
+    ["A20", "Notlandung ohne Motorleistung 1", "16", "1:00"],
+    ["A21", "Notlandung ohne Motorleistung 2 (geringe Höhen, Teilausfall)", "16", "1:00"],
+    ["A22", "Sicherheitslandung", "17", "1:00"],
+    ["A12", "Strömungsabriss 3 (vor dem Alleinflug) und Platzrunden", "10B, 13", "1:15"],
+  ], check: "Progress Check B" },
+  { phase: "Phase 3 · Alleinflüge im Übungsbereich", lektionen: [
+    ["A13", "Erster Alleinflug", "14", "0:15"],
+    ["A14", "Landung ohne Klappen – dual, dann allein", "13", "0:30 + 0:40"],
+    ["A15", "Gleitanflug – dual, dann allein", "13", "0:30 + 0:40"],
+    ["A23", "Allein ins Übungsgebiet und zurück", "14", "1:15"],
+  ] },
+  { phase: "Phase 4 · Navigation", lektionen: [
+    ["A24", "Instrumentenflug 1", "19", "1:00"],
+    ["A25", "Instrumentenflug 2", "19", "1:00"],
+    ["A26", "Fliegen bei Mindestsicht", "19, 18B", "1:00"],
+    ["A27", "Navigation dual 1 (Dreieck, Arbeitszyklus)", "18A", "1:15"],
+    ["A28", "Navigation dual 2 (Ausweichen, Umleitung)", "18A", "1:15"],
+    ["A29", "Navigation dual 3 (fremder Platz, Luftraum, Orientierungsverlust)", "18A", "2:20"],
+    ["A32", "Navigation in geringer Höhe, Schlechtwetterplatzrunde", "18B", "1:00"],
+    ["A33", "Funknavigation (VOR, NDB, DME)", "18C", "1:00"],
+    ["A35", "GNSS-Navigation", "18C", "1:00"],
+    ["A36", "Navigation bei schlechter Sicht", "18B", "1:00"],
+  ], check: "Progress Check C" },
+  { phase: "Phase 5 · Allein-Überlandflüge", lektionen: [
+    ["A30", "Allein-Navigation 1", "18A", "1:15"],
+    ["A31", "Allein-Navigation 2", "18A", "1:15"],
+    ["A34", "Allein-Dreiecksflug (mind. 150 NM, 2 Landungen)", "18A", "2:30"],
+    ["A38", "Allein-Navigation und Wiederholung Flugübungen", "18A, 15, 10B", "1:15"],
+  ], check: "Progress Check D" },
+  { phase: "Vor der praktischen Prüfung", lektionen: [
+    ["A37", "Einführung in die praktische Prüfung (Probeprüfung)", "alle", "2:00"],
+  ] },
+];

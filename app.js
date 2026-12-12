@@ -330,6 +330,35 @@
     d.append(su, ul);
     $("#fi-grundsaetze").append(d);
   });
+  FI_LEKTIONEN.forEach((ph) => {
+    const d = document.createElement("details");
+    d.className = "karte fi-g";
+    const su = document.createElement("summary");
+    su.textContent = ph.phase;
+    const wrap = el("div", "tabelle-wrap fi-tab");
+    const t = el("table", "tabelle");
+    const th = el("tr");
+    ["Lektion", "Inhalt", "Übung", "Zeit"].forEach((h) => th.append(el("th", null, h)));
+    const thead = document.createElement("thead");
+    thead.append(th);
+    const tb = document.createElement("tbody");
+    ph.lektionen.forEach(([nr, titel, ueb, zeit]) => {
+      const tr = el("tr");
+      const tdU = el("td");
+      ueb.split(",").map((x) => x.trim()).forEach((x, i) => {
+        if (i) tdU.append(document.createTextNode(", "));
+        if (FI[x]) { const a = el("a", null, x); a.href = "#fi/" + encodeURIComponent(x); tdU.append(a); }
+        else tdU.append(document.createTextNode(x));
+      });
+      tr.append(el("td", "nr", nr), el("td", null, titel), tdU, el("td", "zeit", zeit));
+      tb.append(tr);
+    });
+    t.append(thead, tb);
+    wrap.append(t);
+    d.append(su, wrap);
+    if (ph.check) d.append(el("p", "pc-hinweis", "→ anschließend " + ph.check));
+    $("#fi-lektionen").append(d);
+  });
   REIHENFOLGE.forEach((nr) => {
     if (!FI[nr]) return;
     const li = el("li");

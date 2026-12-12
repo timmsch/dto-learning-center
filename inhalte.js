@@ -57,12 +57,15 @@ const INHALTE = {
     ziel: "Du bereitest einen Flug selbständig vor und schließt ihn ordentlich ab – vom Papierkram bis zum Abstellen des Flugzeugs.",
     inhalte: [
       "Flugauftrag und Übernahme des Flugzeugs (Bordbuch, Wartungsstatus, Beanstandungen)",
+      "Persönliche Vorbereitung: bin ich fit zum Fliegen? (Krankheit, Medikamente, Stress, Alkohol, Müdigkeit, Essen)",
+      "Wetterberichte und -vorhersagen, NOTAMs und Flugberatungsinformationen",
       "Notwendige Dokumente an Bord",
       "Benötigte Ausrüstung, Karten usw.",
       "Außencheck (Vorflugkontrolle) und Innencheck",
       "Einstellen von Sitz, Gurten und Seitenruderpedalen",
       "Anlassen und Warmlaufen, Leistungs- und Systemchecks",
       "Abstellen, Parken, Sichern und Verzurren",
+      "Betanken, An- und Abmelden, Verhalten auf dem Vorfeld (örtliche Verfahren)",
       "Nachbereitung: Bordbuch, Flugbuch, Beanstandungen melden",
     ],
     erwartung: [
@@ -129,7 +132,7 @@ const INHALTE = {
   },
   "5B": {
     ziel: "Du weißt, was zu tun ist, wenn beim Rollen Bremsen oder Bugradsteuerung ausfallen.",
-    inhalte: ["Ausfall der Bremsen", "Ausfall der Bugrad- bzw. Spornradsteuerung", "Anhalten des Flugzeugs mit Gas, Gemisch und Magnetschaltern"],
+    inhalte: ["Ausfall der Bremsen", "Ausfall der Bugrad- bzw. Spornradsteuerung", "Anhalten des Flugzeugs mit Gas, Gemisch und Magnetschaltern", "Notstopp"],
     erwartung: ["Du nennst und zeigst das Verfahren ohne Zögern", "Du rollst immer so langsam, dass ein Ausfall beherrschbar bleibt"],
     vorbereitung: ["AFM/POH Kapitel 3"],
   },
@@ -137,6 +140,8 @@ const INHALTE = {
     ziel: "Du hältst das Flugzeug präzise in Höhe und Richtung – bei verschiedenen Geschwindigkeiten und Konfigurationen.",
     inhalte: [
       "Normale Reiseleistung: Erreichen und Halten des Geradeausflugs",
+      "Lookout-Technik: den Luftraum systematisch in Sektoren absuchen",
+      "Regelmäßige Reiseflugchecks (FREDA: Fuel, Radio, Engine, Direction, Altimeter)",
       "Fliegen bei kritisch hoher Geschwindigkeit",
       "Vorführung der Eigenstabilität",
       "Längsneigung, Fahrt und Leistung kontrollieren; Seitenruder: Schiebeflug vermeiden",
@@ -178,6 +183,8 @@ const INHALTE = {
       "Abfangen in vorgegebenen Höhen",
       "Gleitflug, Sinkflug mit Leistung, Reisesinkflug (inkl. Wirkung von Leistung und Fahrt)",
       "Seitengleitflug (Slip), wenn zulässig",
+      "Übergang vom Sinkflug in den Steigflug (Durchstarten)",
+      "Sinkflug in Anflug- und Landekonfiguration",
       "Benutzung der Instrumente zur Präzision",
     ],
     erwartung: [
@@ -212,6 +219,7 @@ const INHALTE = {
       "Halten des Flugzeugs im ausgeglichenen Flug (Kugel mittig) bei niedriger Fahrt",
       "Kontrollierter Flug bis zur kritisch niedrigen Geschwindigkeit",
       "Kurven bei niedriger Geschwindigkeit",
+      "Koordinierter Einsatz der Ruder bei kritisch niedriger Geschwindigkeit",
       "Rückkehr zur normalen Geschwindigkeit mit Leistung",
     ],
     erwartung: [
@@ -231,6 +239,7 @@ const INHALTE = {
       "Überziehen in Reisekonfiguration (clean) mit und ohne Leistung",
       "Beenden bei abkippender Fläche",
       "Überziehen in Anflugkonfiguration mit und ohne Leistung",
+      "Überziehen in Landekonfiguration und in Startkonfiguration",
       "Beenden im Anfangsstadium in typischen Platzrunden-Situationen: zu tief im Endanflug, Kurve Queranflug–Endanflug, Steigkurve nach dem Start",
       "Nach der Übung: FREDA-Check",
     ],
@@ -272,8 +281,9 @@ const INHALTE = {
       "Entlastung des Bugrads",
       "Start mit Seitenwind",
       "Checks nach dem Start",
-      "Kurzstart und Start auf weicher Piste: Technik und Leistungsberechnung",
+      "Kurzstart und Start auf weicher Piste: Technik und Leistungsberechnung (Steigflug mit Vx über das Hindernis, dann Vy)",
       "Lärmminderungsverfahren",
+      "Flugverkehrskontroll- und Funkverfahren beim Start",
     ],
     erwartung: [
       "Mittellinie halten, Seitenwind mit Querruder korrigieren",
@@ -287,7 +297,9 @@ const INHALTE = {
   "13": {
     ziel: "Du fliegst die Platzrunde sauber und landest sicher – auch bei Seitenwind, ohne Klappen oder auf kurzen Pisten.",
     inhalte: [
-      "Platzrundenverfahren: Gegenanflug, Queranflug",
+      "Einflug in die Platzrunde",
+      "Platzrundenverfahren: Gegenanflug, Queranflug, Checks vor der Landung",
+      "Touch-and-go",
       "Anflug und Landung mit Leistung",
       "Entlastung des Bugrads",
       "Auswirkung des Windes auf Anflug- und Aufsetzgeschwindigkeit sowie Klappenstellung",
@@ -296,6 +308,8 @@ const INHALTE = {
       "Kurzlandung und Landung auf weicher Piste",
       "Anflug und Landung ohne Klappen",
       "Durchstarten",
+      "Schlechtwetterplatzrunde und Landung",
+      "Notfälle in der Platzrunde: Triebwerksausfall, Systemausfall, misslungene Landung",
       "Lärmminderungsverfahren",
     ],
     erwartung: [
@@ -316,6 +330,8 @@ const INHALTE = {
       "Triebwerksausfall nach dem Start",
       "Fehllandung und Durchstarten",
       "Fehlanflug",
+      "Teilweiser Leistungsverlust nach dem Start",
+      "Funkausfall",
       "Hinweis: Beim Wechsel zwischen Bugrad- und Spornradflugzeug ist vorher eine Umschulung mit Fluglehrer nötig",
     ],
     erwartung: [
@@ -337,6 +353,7 @@ const INHALTE = {
     ],
     erwartung: [
       "Progress Check B bestanden, Medical, Funkzeugnis und Mindestalter 16 Jahre",
+      "Theorie Luftrecht und Funk ausreichend beherrscht, alle Platzrunden-Notfälle sicher",
       "Du hältst dich exakt an das Briefing und die Grenzen",
       "Im Zweifel: Durchstarten",
     ],
@@ -347,6 +364,7 @@ const INHALTE = {
     ziel: "Du fliegst Steilkurven mit 45° Querneigung und befreist das Flugzeug aus ungewöhnlichen Fluglagen.",
     inhalte: [
       "Steilkurven (45°), Höhe halten und Sinkflug",
+      "Kurven nach Magnetkompass (simulierter Ausfall des Kurskreisels)",
       "Überziehen in der Kurve und Beenden",
       "Beenden ungewöhnlicher Fluglagen, inklusive Spiralsturz",
     ],
@@ -364,10 +382,13 @@ const INHALTE = {
     inhalte: [
       "Ablauf der Notlandung ohne Motorleistung",
       "Wahl des Landefelds und Ausweichmöglichkeit: Wind, Größe und Form, Neigung, Oberfläche, Hindernisse (auch Leitungen), Sonne",
-      "Gleitstrecke",
+      "Bodenwind abschätzen (Rauch, Staub, Windspuren auf Wasser) und Gleitreichweite beurteilen",
       "Sinkflugplanung, Schlüsselpositionen (High Key / Low Key); Zielpunkt etwa ein Drittel ins Feld",
       "Triebwerkschecks zur Fehlersuche",
       "Verhalten bei Triebwerksausfall, Notmeldung (MAYDAY)",
+      "Checks vor der Landung (Absicherung), Passagierbriefing",
+      "Teilweiser Leistungsverlust: Restleistung nutzen, um gut zum Feld zu kommen – dann den Plan konsequent fliegen",
+      "Ausfall in verschiedenen Höhen (z. B. 3000, 2000, 1000 ft über Grund)",
       "Landeanflug",
       "Maßnahmen nach der Landung",
     ],
@@ -388,7 +409,9 @@ const INHALTE = {
       "Ablauf der Sicherheitslandung (Landung mit Leistung)",
       "Gründe für eine Sicherheitslandung",
       "Wahl des Landefelds: Flugplatz, unbenutzter Flugplatz oder normales Feld",
-      "Platzrunde und Anflug, Überflug zur Feldbegutachtung",
+      "Schlechtwetterkonfiguration (langsamer, sicherer Reiseflug)",
+      "Begutachtung von Feld und Umgebung: Wind, Oberfläche, Größe, Neigung, Tiere, Hindernisse",
+      "Sicherheitslande-Platzrunde und Anflug",
       "Maßnahmen nach der Landung",
     ],
     erwartung: [
@@ -404,12 +427,15 @@ const INHALTE = {
     inhalte: [
       "Flugplanung: Wetter, Kartenwahl und -vorbereitung, Strecke, Lufträume, Sicherheitshöhen",
       "Berechnungen: Steuerkurs, Grundgeschwindigkeit, Flugzeit, Kraftstoff, Masse und Schwerpunkt, Leistungen",
+      "Sicherheitsmindesthöhe (MSA) je Streckenabschnitt; Sonnenauf- und -untergang",
       "Flugplatzinformationen, NOTAMs, Frequenzen, Ausweichflugplätze",
       "Flugzeugpapiere, Flugplan aufgeben, Flugdurchführungsplan (Flugdurchführungsplan/Nav-Log)",
       "Abflug: Cockpitorganisation, Abflugverfahren, Höhenmessereinstellung",
-      "Unterwegs: Kartenlesen, Kurs halten, Zeitkontrolle, Kraftstoffkontrolle, Funk",
+      "Unterwegs: Kartenlesen, Fahrt, Höhe und Kurs halten, Flugdurchführungsplan führen, Kraftstoff und Systeme überwachen, Wetter beurteilen, Wendepunktverfahren, Cockpit-Arbeit organisieren",
+      "Durchflug von kontrolliertem Luftraum",
       "Ungewissheit über die Position und Orientierungsverlust",
-      "Ankunft: Einflugverfahren, Platzrunde, Abstellen, Flugplan schließen",
+      "Notfälle unterwegs: Ausweichen zum Ausweichflugplatz, Verlust der Bodensicht, Ausfall von Elektrik, Funk, Instrumenten oder Systemen",
+      "Ankunft: Funk, Höhenmessereinstellung, Einflug in die Platzrunde (kontrolliert und unkontrolliert), Abstellen und Sichern, Tanken, Landemeldung bzw. Flugplan schließen",
     ],
     erwartung: [
       "Vollständiger Flugdurchführungsplan mit Winddreieck und Kraftstoffreserve",
@@ -426,9 +452,11 @@ const INHALTE = {
     ziel: "Du navigierst sicher in niedriger Höhe und bei schlechter Sicht – und weißt, wann du umkehren musst.",
     inhalte: [
       "Maßnahmen vor dem Sinken",
+      "Geeignete Konfiguration (langsamer, sicherer Reiseflug)",
+      "Sinneseindrücke in geringer Höhe und bei eingeschränkter Sicht (z. B. Dunst, fehlender Horizont)",
       "Gefahren: Hindernisse, Gelände, Vogelschlag",
       "Schwierigkeiten beim Kartenlesen in niedriger Höhe",
-      "Einfluss von Wind und Turbulenz",
+      "Einfluss von Wind, Turbulenz und Windscherung",
       "Höhenbewusstsein und Vermeidung von Bodenberührung",
       "Vermeidung lärmempfindlicher Gebiete",
       "Einflug in die Platzrunde, Schlechtwetter-Platzrunde und Landung",
@@ -444,10 +472,12 @@ const INHALTE = {
     ziel: "Du nutzt Funknavigationshilfen zur Unterstützung der Sichtnavigation.",
     inhalte: [
       "GNSS: Auswahl von Wegpunkten, Kursanzeige, Fehlermeldungen",
+      "Vorbereitung der Funknavigation am Boden (Frequenzen, Radiale, Route im GNSS laden und prüfen)",
       "VOR: Senderwahl und Identifizierung, Radiale, Standort bestimmen",
       "ADF/NDB (falls vorhanden): Senderwahl, Anflug auf eine Station",
       "UKW-Peilung (VDF): Verfügbarkeit, Verfahren",
       "Radar und Transponder: Verfügbarkeit, Codes, Einsatz",
+      "Anzeigen je nach Ausrüstung: CDI, HSI, RMI, bewegte Karte",
       "Höhenflug: Flug in mind. 8000 ft – Leistungsabnahme, Instrumente, Wirkung auf den Körper",
     ],
     erwartung: [
@@ -467,6 +497,7 @@ const INHALTE = {
       "Grundmanöver nach Instrumenten: Geradeausflug, Steig- und Sinkflug, Kurven",
       "Horizontalkurve von 180° nach Instrumenten (Umkehrkurve)",
       "Beenden ungewöhnlicher Fluglagen nach Instrumenten",
+      "Fliegen bei Mindestsicht: Sicht- und Instrumentenflug kombinieren",
     ],
     erwartung: [
       "Systematischer Instrumenten-Rundblick (Scan) mit dem künstlichen Horizont als Zentrum",

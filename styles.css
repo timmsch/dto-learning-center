@@ -162,6 +162,10 @@ h4 { margin: 1rem 0 .4rem; font-size: .9rem; color: var(--navy-2); text-transfor
 .fi-liste .nr { flex: 0 0 3.2rem; font-weight: 700; color: var(--navy); }
 .fi-liste small { margin-left: auto; color: var(--leise); white-space: nowrap; }
 
+.fi-tab { margin-top: .6rem; border: 0; }
+.fi-tab td.zeit { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pc-hinweis { margin: .6rem 0 0; font-weight: 600; color: #a77400; font-size: .9rem; }
+
 .fuss { text-align: center; font-size: .8rem; color: var(--leise); padding: 1.5rem 0 2.5rem; }
 
 @media (max-width: 560px) {
