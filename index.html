@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DTO Learning Center · PPL(A)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="kopf">
+    <div class="wrap">
+      <p class="org" id="org"></p>
+      <h1 id="titel"></h1>
+      <p class="ziel" id="ziel"></p>
+      <p class="stand" id="stand"></p>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Bereiche">
+    <div class="wrap tabs-inner">
+      <button class="tab aktiv" data-ziel="ablauf">Ausbildungsweg</button>
+      <button class="tab" data-ziel="uebungen">Flugübungen</button>
+      <button class="tab" data-ziel="theorie">Theorie</button>
+      <button class="tab" data-ziel="regeln">Voraussetzungen</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="eckdaten" id="eckdaten" aria-label="Eckdaten"></section>
+
+    <section id="ablauf" class="bereich aktiv">
+      <div class="fortschritt-kopf">
+        <h2>Ausbildungsweg</h2>
+        <div class="fortschritt">
+          <div class="balken"><span id="balken"></span></div>
+          <span id="fortschritt-text"></span>
+        </div>
+      </div>
+      <p class="hinweis-klein">Übungen abhaken, um den eigenen Stand zu verfolgen. Der Fortschritt wird nur in diesem Browser gespeichert.</p>
+      <ol class="zeitleiste" id="zeitleiste"></ol>
+      <p class="fussnote">Die Phasenzeiten gelten mit einer Toleranz von 15 %, solange 45 h gesamt, 25 h Doppelsteuer, 10 h Alleinflug und 5 h Allein-Überland eingehalten werden. Sprechfunk wird in allen Phasen geübt.</p>
+      <button class="link-knopf" id="zuruecksetzen">Fortschritt zurücksetzen</button>
+    </section>
+
+    <section id="uebungen" class="bereich">
+      <h2>Flugübungen</h2>
+      <div class="filter">
+        <input type="search" id="suche" placeholder="Übung suchen …" aria-label="Übung suchen">
+        <select id="phasenfilter" aria-label="Nach Phase filtern"></select>
+      </div>
+      <div class="tabelle-wrap">
+        <table class="tabelle">
+          <thead><tr><th>Nr.</th><th>Bezeichnung</th><th>Phase</th><th>Durchzuführen auf</th></tr></thead>
+          <tbody id="uebungsliste"></tbody>
+        </table>
+      </div>
+      <p class="fussnote">Bei Erwerb von SEP(land) und TMG: mind. 3 h überwachter Alleinflug auf jeder Klasse, die Übungen „auf jeder Klasse“ auf beiden Klassen abschließen und je ein Prüfungsflug pro Klasse. Übungen 18C und 19 dürfen auf einem zugelassenen FSTD (BITD, FNPT I/II, FFS) durchgeführt werden – insgesamt bis zu 5 h.</p>
+    </section>
+
+    <section id="theorie" class="bereich">
+      <h2>Theorieunterricht</h2>
+      <div class="karten-2">
+        <div class="karte">
+          <h3>Gemeinsame Fächer</h3>
+          <ul class="stunden" id="theorie-gemeinsam"></ul>
+        </div>
+        <div class="karte">
+          <h3>PPL(A)-spezifische Fächer</h3>
+          <ul class="stunden" id="theorie-spezifisch"></ul>
+        </div>
+      </div>
+      <p class="summe" id="theorie-summe"></p>
+      <h3>Erforderliche Theorie vor jeder Phase</h3>
+      <div class="tabelle-wrap">
+        <table class="tabelle">
+          <thead><tr><th>Phase</th><th>Inhalt</th><th>Vorher abgeschlossen</th></tr></thead>
+          <tbody id="theorie-phasen"></tbody>
+        </table>
+      </div>
+      <p class="fussnote">Der Lernerfolg wird durch schriftliche Zwischentests überprüft. Wird ein Zwischentest auch im zweiten Versuch nicht bestanden, legt der Ausbildungsleiter eine Nachschulung fest. Vor der Theorieprüfung ist ein schriftlicher Vortest abzulegen.</p>
+    </section>
+
+    <section id="regeln" class="bereich">
+      <h2>Voraussetzungen &amp; Fristen</h2>
+      <div class="karten-2" id="voraussetzungen"></div>
+      <h3>Bewertung der Flugübungen</h3>
+      <ul class="bewertung" id="bewertung"></ul>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <div class="wrap">Maßgeblich ist ausschließlich das freigegebene Ausbildungsprogramm der DTO.</div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
