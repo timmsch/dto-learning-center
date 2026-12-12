@@ -2,7 +2,7 @@
 // Maßgeblich ist immer das freigegebene Ausbildungsprogramm.
 
 const PROGRAMM = {
-  titel: "PPL(A) Ausbildungsprogramm",
+  titel: "Privatpilotenlizenz PPL(A)",
   organisation: "TSC Aviation Services",
   stand: "Ausgabe 1, Revision 0 · 30.03.2024",
   ziel:

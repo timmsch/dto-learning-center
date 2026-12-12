@@ -22,9 +22,16 @@ body {
 }
 .wrap { max-width: 960px; margin: 0 auto; padding: 0 1rem; }
 
-.kopf { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; padding: 2rem 0 1.5rem; }
-.kopf .org { margin: 0; color: var(--amber); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .8rem; }
-.kopf h1 { margin: .25rem 0 .5rem; font-size: 1.8rem; }
+.kopf { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; padding: 1.25rem 0 1.5rem; }
+.marke-zeile { display: flex; align-items: center; gap: .75rem; }
+.logo { width: 44px; height: 44px; border-radius: 12px; background: var(--amber); color: var(--navy); display: grid; place-items: center; font-size: 1.4rem; transform: rotate(-20deg); }
+.kopf .org { margin: 0; color: var(--amber); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .72rem; }
+.kopf .lc { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; }
+.kurswahl { display: inline-flex; gap: .25rem; background: rgba(255,255,255,.1); padding: .25rem; border-radius: 999px; margin: 1.1rem 0 .9rem; flex-wrap: wrap; }
+.kurs-knopf { border: 0; background: none; color: #dbe4f0; font: inherit; font-weight: 600; padding: .45rem 1rem; border-radius: 999px; cursor: pointer; }
+.kurs-knopf:hover { color: #fff; }
+.kurs-knopf.aktiv { background: #fff; color: var(--navy); }
+.kopf h1 { margin: 0 0 .4rem; font-size: 1.45rem; }
 .kopf .ziel { margin: 0; max-width: 46rem; opacity: .9; }
 .kopf .stand { margin: .5rem 0 0; font-size: .8rem; opacity: .65; }
 
@@ -161,7 +168,8 @@ h4 { margin: 1rem 0 .4rem; font-size: .9rem; color: var(--navy-2); text-transfor
 .fuss { text-align: center; font-size: .8rem; color: var(--leise); padding: 1.5rem 0 2.5rem; }
 
 @media (max-width: 560px) {
-  .kopf h1 { font-size: 1.45rem; }
+  .kopf h1 { font-size: 1.25rem; }
+  .kopf .lc { font-size: 1.3rem; }
   .st-body { padding-left: 1rem; }
   .station.check details { margin-left: .75rem; }
   .dauer { font-size: .85rem; }

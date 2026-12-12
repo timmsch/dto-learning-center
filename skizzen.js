@@ -133,4 +133,51 @@ const SKIZZEN = {
       ${T(20, 34, "damit der gewünschte Kurs über Grund gehalten wird.", `fill="${F.grau}" font-size="12"`)}
     </svg>`,
   },
+  papi: {
+    titel: "PAPI – Gleitwinkelbefeuerung",
+    svg: (() => {
+      const zeilen = [
+        ["WWWW", "zu hoch"], ["WWWR", "etwas zu hoch"], ["WWRR", "auf dem Gleitweg"], ["WRRR", "etwas zu tief"], ["RRRR", "zu tief – sofort korrigieren"],
+      ];
+      let out = `<svg viewBox="0 0 520 300" role="img" aria-label="PAPI-Anzeigen von zu hoch bis zu tief">`;
+      out += `<rect x="0" y="0" width="520" height="300" rx="10" fill="#0f2340"/>`;
+      zeilen.forEach(([m, t], i) => {
+        const y = 40 + i * 52;
+        if (i === 2) out += `<rect x="18" y="${y - 22}" width="484" height="44" rx="8" fill="none" stroke="${F.amber}" stroke-width="2"/>`;
+        [...m].forEach((c, j) => {
+          out += `<circle cx="${50 + j * 40}" cy="${y}" r="13" fill="${c === "W" ? "#ffffff" : "#e5484d"}"/>`;
+        });
+        out += `<text x="230" y="${y + 5}" font-size="16" fill="#ffffff"${i === 2 ? ' font-weight="700"' : ""}>${t}</text>`;
+      });
+      out += `</svg>`;
+      return out;
+    })(),
+  },
+  lichter: {
+    titel: "Positionslichter anderer Flugzeuge deuten",
+    svg: `<svg viewBox="0 0 520 300" role="img" aria-label="Flugzeug von oben mit rotem Licht links, grünem rechts und weißem hinten">${PFEIL}
+      <rect x="0" y="0" width="520" height="300" rx="10" fill="#0f2340"/>
+      <g fill="#1b3a63" stroke="#8a96a8" stroke-width="1.5">
+        <path d="M130 50 C138 50 141 66 141 90 L141 180 L132 220 L128 220 L119 180 L119 90 C119 66 122 50 130 50 z"/>
+        <path d="M119 105 L30 122 L30 134 L119 130 z"/><path d="M141 105 L230 122 L230 134 L141 130 z"/>
+        <path d="M122 200 L95 210 L95 218 L123 215 z"/><path d="M138 200 L165 210 L165 218 L137 215 z"/>
+      </g>
+      <circle cx="30" cy="128" r="8" fill="#e5484d"/><circle cx="230" cy="128" r="8" fill="#3ccf6e"/><circle cx="130" cy="224" r="7" fill="#ffffff"/>
+      <text x="16" y="160" font-size="13" fill="#ffffff">rot · links</text>
+      <text x="190" y="160" font-size="13" fill="#ffffff">grün · rechts</text>
+      <text x="104" y="250" font-size="13" fill="#ffffff">weiß · hinten</text>
+      <text x="275" y="50" font-size="14" fill="#f2a900" font-weight="700">Was du siehst:</text>
+      <circle cx="285" cy="80" r="6" fill="#e5484d"/><circle cx="301" cy="80" r="6" fill="#3ccf6e"/>
+      <text x="316" y="85" font-size="12.5" fill="#ffffff">Rot + Grün: kommt auf dich zu</text>
+      <circle cx="285" cy="120" r="6" fill="#e5484d"/>
+      <text x="316" y="125" font-size="13" fill="#ffffff">nur Rot: fliegt nach links</text>
+      <circle cx="285" cy="160" r="6" fill="#3ccf6e"/>
+      <text x="316" y="165" font-size="13" fill="#ffffff">nur Grün: fliegt nach rechts</text>
+      <circle cx="285" cy="200" r="6" fill="#ffffff"/>
+      <text x="316" y="205" font-size="13" fill="#ffffff">nur Weiß: fliegt von dir weg</text>
+      <text x="275" y="250" font-size="12" fill="#c9d4e3">Dazu: rotes Beacon, weiße Blitzer</text>
+      <text x="275" y="268" font-size="12" fill="#c9d4e3">Licht steht still im Fenster:</text>
+      <text x="275" y="284" font-size="12" fill="#f2a900" font-weight="700">Kollisionskurs!</text>
+    </svg>`,
+  },
 };
