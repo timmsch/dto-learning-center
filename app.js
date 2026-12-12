@@ -303,6 +303,12 @@
       sec.append(el("p", "hinweis-klein", "Externe Videos dienen der Veranschaulichung. Maßgeblich sind die Verfahren der DTO und das AFM/POH deines Schulflugzeugs."));
     }
 
+    if (FI[nr]) {
+      const fl = el("a", "fi-link", "Hinweise für Fluglehrer zu dieser Übung →");
+      fl.href = "#fi/" + encodeURIComponent(nr);
+      sec.append(fl);
+    }
+
     // Vor/Zurück
     const idx = REIHENFOLGE.indexOf(nr);
     const nav = el("div", "detail-nav");
@@ -312,11 +318,70 @@
     sec.append(nav);
   }
 
+  // ---- Fluglehrer-Bereich ----
+  FI_GRUNDSAETZE.forEach((g, i) => {
+    const d = document.createElement("details");
+    if (i === 0) d.open = true;
+    d.className = "karte fi-g";
+    const su = document.createElement("summary");
+    su.textContent = g.titel;
+    const ul = el("ul", "punkte");
+    g.punkte.forEach((p) => ul.append(el("li", null, p)));
+    d.append(su, ul);
+    $("#fi-grundsaetze").append(d);
+  });
+  REIHENFOLGE.forEach((nr) => {
+    if (!FI[nr]) return;
+    const li = el("li");
+    const a = el("a");
+    a.href = "#fi/" + encodeURIComponent(nr);
+    a.append(el("span", "nr", nr), el("span", null, UEBUNGEN[nr].name));
+    if (phaseVonUebung[nr]) a.append(el("small", null, "Phase " + phaseVonUebung[nr]));
+    li.append(a);
+    $("#fi-liste").append(li);
+  });
+  $("#fi-quellen").textContent = FI_QUELLEN;
+
+  function fiZeigen(nr) {
+    const u = UEBUNGEN[nr], f = FI[nr], sec = $("#fidetail");
+    sec.textContent = "";
+    if (!u || !f) { location.hash = "fluglehrer"; return; }
+    const z = el("a", "zurueck", "← Alle Fluglehrer-Hinweise");
+    z.href = "#fluglehrer";
+    sec.append(z);
+    const kopf = el("div", "detail-kopf");
+    kopf.append(el("span", "detail-nr fi", nr));
+    const tw = el("div");
+    tw.append(el("h2", null, u.name));
+    const meta = ["Fluglehrer-Hinweise"];
+    if (phaseVonUebung[nr]) meta.push("Phase " + phaseVonUebung[nr]);
+    if (f.dauer) meta.push(f.dauer);
+    tw.append(el("p", "detail-meta", meta.join(" · ")));
+    kopf.append(tw);
+    sec.append(kopf);
+    const sl = el("a", "fi-link", "Schüler-Seite dieser Übung ansehen →");
+    sl.href = "#uebung/" + encodeURIComponent(nr);
+    sec.append(sl);
+    sec.append(liste("Lektionsaufbau", f.aufbau, "fi-aufbau"));
+    const grid = el("div", "karten-2 abstand");
+    grid.append(liste("Lehrtipps", f.tipps, "fi-tipps"), liste("Typische Fehler", f.fehler, "fi-fehler"));
+    sec.append(grid);
+    const grid2 = el("div", "karten-2 abstand");
+    grid2.append(liste("Sicherheit / TEM", f.tem, "fi-tem"), liste("Weiter, wenn …", f.weiter, "erwartung"));
+    sec.append(grid2);
+    const idx = REIHENFOLGE.indexOf(nr);
+    const nav = el("div", "detail-nav");
+    if (idx > 0) { const a = el("a", null, "← " + REIHENFOLGE[idx - 1]); a.href = "#fi/" + encodeURIComponent(REIHENFOLGE[idx - 1]); nav.append(a); }
+    nav.append(el("span"));
+    if (idx < REIHENFOLGE.length - 1) { const a = el("a", null, REIHENFOLGE[idx + 1] + " →"); a.href = "#fi/" + encodeURIComponent(REIHENFOLGE[idx + 1]); nav.append(a); }
+    sec.append(nav, el("p", "fussnote", FI_QUELLEN));
+  }
+
   // ---- Tabs & Navigation über die Adresse (#ablauf, #uebungen, #uebung/10B …) ----
   function bereichZeigen(id, tabId) {
     document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("aktiv", x.dataset.ziel === tabId));
     document.querySelectorAll(".bereich").forEach((b) => b.classList.toggle("aktiv", b.id === id));
-    $("#eckdaten").hidden = id === "detail";
+    $("#eckdaten").hidden = ["detail", "fidetail", "fluglehrer"].includes(id);
   }
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
@@ -324,7 +389,11 @@
       detailZeigen(h.slice(7));
       bereichZeigen("detail", "uebungen");
       window.scrollTo(0, 0);
-    } else if (["ablauf", "uebungen", "theorie", "regeln"].includes(h)) {
+    } else if (h.startsWith("fi/")) {
+      fiZeigen(h.slice(3));
+      bereichZeigen("fidetail", "fluglehrer");
+      window.scrollTo(0, 0);
+    } else if (["ablauf", "uebungen", "theorie", "regeln", "fluglehrer"].includes(h)) {
       bereichZeigen(h, h);
     } else {
       bereichZeigen("ablauf", "ablauf");

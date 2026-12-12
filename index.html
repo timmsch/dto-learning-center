@@ -22,6 +22,7 @@
       <button class="tab" data-ziel="uebungen">Flugübungen</button>
       <button class="tab" data-ziel="theorie">Theorie</button>
       <button class="tab" data-ziel="regeln">Voraussetzungen</button>
+      <button class="tab" data-ziel="fluglehrer">Fluglehrer</button>
     </div>
   </nav>
 
@@ -59,6 +60,18 @@
     </section>
 
     <section id="detail" class="bereich" aria-live="polite"></section>
+
+    <section id="fluglehrer" class="bereich">
+      <h2>Hinweise für Fluglehrer</h2>
+      <p class="hinweis-klein">Lektionsaufbau, Lehrtipps, typische Fehler und Sicherheitsaspekte zu jeder Übung. Ergänzt die Schüler-Seiten.</p>
+      <h3>Grundsätze</h3>
+      <div id="fi-grundsaetze" class="fi-grundsaetze"></div>
+      <h3>Übungen</h3>
+      <ul id="fi-liste" class="fi-liste"></ul>
+      <p class="fussnote" id="fi-quellen"></p>
+    </section>
+
+    <section id="fidetail" class="bereich" aria-live="polite"></section>
 
     <section id="theorie" class="bereich">
       <h2>Theorieunterricht</h2>
@@ -98,6 +111,7 @@
   <script src="data.js"></script>
   <script src="inhalte.js"></script>
   <script src="skizzen.js"></script>
+  <script src="fluglehrer.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
