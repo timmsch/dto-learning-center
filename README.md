@@ -11,7 +11,7 @@ Statische Seite ohne Build-Schritt – läuft direkt über GitHub Pages.
 - `inhalte.js` – Inhalte jeder Flugübung für Flugschüler
 - `skizzen.js` – eigene Skizzen (SVG)
 - `fluglehrer.js` – Hinweise für Fluglehrer je Übung (in Anlehnung an Veröffentlichungen von The Honourable Company of Air Pilots)
-- `app.js` – Darstellung und Fortschritt (wird nur im Browser per localStorage gespeichert)
+- `app.js` – Darstellung und Navigation
 - `styles.css` – Gestaltung
 
 ## GitHub Pages aktivieren

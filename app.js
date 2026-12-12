@@ -7,12 +7,6 @@
     return e;
   };
 
-  // ---- Speicher (nur im Browser, robust gegen fehlenden localStorage) ----
-  const KEY = "dto-ppl-fortschritt-v1";
-  let erledigt = {};
-  try { erledigt = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { erledigt = {}; }
-  const speichern = () => { try { localStorage.setItem(KEY, JSON.stringify(erledigt)); } catch (e) {} };
-
   // ---- Kopf ----
   $("#org").textContent = PROGRAMM.organisation;
   $("#titel").textContent = PROGRAMM.titel;
@@ -29,36 +23,6 @@
   const phaseVonUebung = {};
   ABLAUF.filter((s) => s.typ === "phase").forEach((p) => p.uebungen.forEach((u) => (phaseVonUebung[u] = p.nr)));
 
-  // Abhakbare Einträge: Übungen in Phasen, Phase 5 als Ganzes, Progress Checks
-  const schluessel = [];
-  ABLAUF.forEach((s) => {
-    if (s.typ === "phase") {
-      if (s.uebungen.length) s.uebungen.forEach((u) => schluessel.push("u:" + u));
-      else schluessel.push("p:" + s.id);
-    } else schluessel.push("c:" + s.id);
-  });
-
-  function checkbox(key, label, klein) {
-    const l = el("label", "haken" + (klein ? " klein" : ""));
-    const i = document.createElement("input");
-    i.type = "checkbox";
-    i.checked = !!erledigt[key];
-    i.addEventListener("change", () => {
-      if (i.checked) erledigt[key] = true; else delete erledigt[key];
-      speichern();
-      aktualisieren();
-    });
-    l.append(i, el("span", null, label));
-    return l;
-  }
-
-  function stationErledigt(s) {
-    if (s.typ === "check") return !!erledigt["c:" + s.id];
-    if (!s.uebungen.length) return !!erledigt["p:" + s.id];
-    return s.uebungen.every((u) => erledigt["u:" + u]);
-  }
-
-  const stationen = [];
   ABLAUF.forEach((s, idx) => {
     const li = el("li", "station " + s.typ);
     const det = document.createElement("details");
@@ -70,8 +34,7 @@
       el("small", null, s.typ === "phase" ? "Phase " + s.nr : "Progress Check " + s.buchstabe),
       el("b", null, s.titel)
     );
-    const status = el("span", "st-status");
-    sum.append(marke, titel, el("span", "dauer", s.dauer), status);
+    sum.append(marke, titel, el("span", "dauer", s.dauer));
     det.append(sum);
 
     const body = el("div", "st-body");
@@ -83,19 +46,17 @@
       body.append(th);
       if (s.uebungen.length) {
         body.append(el("h4", null, "Flugübungen"));
-        const ul = el("ul", "uebungs-haken");
+        const ul = el("ul", "uebungs-links");
         s.uebungen.forEach((u) => {
           const liU = el("li");
-          liU.className = "haken-zeile";
-          const info = el("a", "info-link", "Details");
-          info.href = "#uebung/" + encodeURIComponent(u);
-          liU.append(checkbox("u:" + u, u + " · " + UEBUNGEN[u].name, true), info);
+          const a = el("a");
+          a.href = "#uebung/" + encodeURIComponent(u);
+          a.append(el("span", "nr", u), el("span", null, UEBUNGEN[u].name));
+          liU.append(a);
           ul.append(liU);
         });
         body.append(ul);
         if (s.hinweisUebungen) body.append(el("p", "hinweis-klein", s.hinweisUebungen));
-      } else {
-        body.append(checkbox("p:" + s.id, "Phase abgeschlossen"));
       }
     } else {
       body.append(el("h4", null, "Der Fluglehrer prüft"));
@@ -103,35 +64,10 @@
       s.punkte.forEach((p) => ul.append(el("li", null, p)));
       body.append(ul);
       if (s.hinweis) body.append(el("p", "hinweis-klein", s.hinweis));
-      body.append(checkbox("c:" + s.id, "Progress Check " + s.buchstabe + " bestanden"));
     }
     det.append(body);
     li.append(det);
     $("#zeitleiste").append(li);
-    stationen.push({ s, li, status });
-  });
-
-  function aktualisieren() {
-    const n = schluessel.filter((k) => erledigt[k]).length;
-    const pct = Math.round((n / schluessel.length) * 100);
-    $("#balken").style.width = pct + "%";
-    $("#fortschritt-text").textContent = pct + " % erledigt";
-    let aktuellGesetzt = false;
-    stationen.forEach(({ s, li, status }) => {
-      const fertig = stationErledigt(s);
-      li.classList.toggle("fertig", fertig);
-      const aktuell = !fertig && !aktuellGesetzt;
-      if (aktuell) aktuellGesetzt = true;
-      li.classList.toggle("aktuell", aktuell);
-      status.textContent = fertig ? "✓" : aktuell ? "aktuell" : "";
-    });
-  }
-
-  $("#zuruecksetzen").addEventListener("click", () => {
-    erledigt = {};
-    speichern();
-    document.querySelectorAll(".haken input").forEach((i) => (i.checked = false));
-    aktualisieren();
   });
 
   // ---- Übungstabelle ----
@@ -432,5 +368,4 @@
   window.addEventListener("hashchange", route);
   route();
 
-  aktualisieren();
 })();
