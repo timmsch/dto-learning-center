@@ -425,7 +425,7 @@ const FI = {
       "Schlechtwetterkonfiguration (langsamer sicherer Reiseflug mit Klappen) fliegen.",
       "Feldwahl vom Schüler erarbeiten lassen (Wind, Oberfläche, Größe, Neigung, Tiere, Umgebung).",
       "Feld überfliegen und begutachten, Platzrunde und Anflug wie bei einer Kurzlandung; Abbruch in sicherer Höhe.",
-      "Das Air-Pilots-Programm sieht für TMG das Abstellen und Wiederanlassen im Flug vor – laut DTO-Programm ist das Abstellen des Triebwerks (auch bei TMG) in der PPL-Ausbildung nicht vorgesehen.",
+      "Kein Abstellen des Triebwerks – auch nicht beim TMG. Triebwerksausfälle werden ausschließlich durch Leerlauf simuliert (DTO-Vorgabe).",
     ],
     tipps: [
       "Die Übung als Erweiterung der Schlechtwetterplatzrunde darstellen.",

@@ -399,7 +399,7 @@ const INHALTE = {
       "Du erreichst das gewählte Feld – das wird in sicherer Höhe beurteilt",
     ],
     vorbereitung: ["Merkschema für Notlandungen der DTO", "Gleitzahl/Gleitstrecke aus dem AFM/POH"],
-    sicherheit: "Übungsanflüge nur zu den vom Ausbildungsleiter freigegebenen Feldern. Die Übung wird in einer Höhe abgebrochen, in der feststeht, ob das Feld erreicht worden wäre. Das Durchstarten unterhalb der Mindestflughöhe führt der Fluglehrer durch. Keine Außenlandungen.",
+    sicherheit: "Der Triebwerksausfall wird nur durch Leerlauf simuliert – das Triebwerk wird nie abgestellt, auch nicht beim TMG. Übungsanflüge nur zu den vom Ausbildungsleiter freigegebenen Feldern. Die Übung wird in einer Höhe abgebrochen, in der feststeht, ob das Feld erreicht worden wäre. Das Durchstarten unterhalb der Mindestflughöhe führt der Fluglehrer durch. Keine Außenlandungen.",
     skizze: "notlandung",
     videos: [{ id: "OOVxTtwM554", titel: "Practice Forced Landings & Stalls (Cessna 152)", sprache: "EN" }],
   },
