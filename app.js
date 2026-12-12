@@ -86,7 +86,10 @@
         const ul = el("ul", "uebungs-haken");
         s.uebungen.forEach((u) => {
           const liU = el("li");
-          liU.append(checkbox("u:" + u, u + " · " + UEBUNGEN[u].name, true));
+          liU.className = "haken-zeile";
+          const info = el("a", "info-link", "Details");
+          info.href = "#uebung/" + encodeURIComponent(u);
+          liU.append(checkbox("u:" + u, u + " · " + UEBUNGEN[u].name, true), info);
           ul.append(liU);
         });
         body.append(ul);
@@ -154,7 +157,10 @@
         el("td", null, phaseVonUebung[nr] ? "Phase " + phaseVonUebung[nr] : "–"),
         el("td", null, KLASSEN_TEXT[u.klasse])
       );
-      if (u.klasse === "jede") tr.className = "jede";
+      tr.className = "klickbar" + (u.klasse === "jede" ? " jede" : "");
+      tr.tabIndex = 0;
+      tr.addEventListener("click", () => (location.hash = "uebung/" + encodeURIComponent(nr)));
+      tr.addEventListener("keydown", (e) => { if (e.key === "Enter") location.hash = "uebung/" + encodeURIComponent(nr); });
       tb.append(tr);
     });
     if (!tb.children.length) {
@@ -196,19 +202,137 @@
     k.append(ul);
     $("#voraussetzungen").append(k);
   });
+  {
+    const k = el("div", "karte");
+    k.append(el("h3", null, "Toleranzen in der praktischen Prüfung"));
+    const ul = el("ul", "stunden");
+    TOLERANZEN.forEach(([a, b]) => { const li = el("li"); li.append(el("span", null, a), el("b", null, b)); ul.append(li); });
+    k.append(ul, el("p", "hinweis-klein", "Nach AMC1 FCL.235 – unter Berücksichtigung von Turbulenz, Flugeigenschaften und Leistung des Flugzeugs."));
+    $("#voraussetzungen").append(k);
+  }
   BEWERTUNG.forEach((b) => {
     const li = el("li", "stufe-" + b.stufe.split(" ")[0].toLowerCase());
     li.append(el("b", null, b.stufe), el("span", null, b.text));
     $("#bewertung").append(li);
   });
 
-  // ---- Tabs ----
-  document.querySelectorAll(".tab").forEach((t) =>
-    t.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("aktiv", x === t));
-      document.querySelectorAll(".bereich").forEach((b) => b.classList.toggle("aktiv", b.id === t.dataset.ziel));
-    })
-  );
+  // ---- Detailansicht einer Übung ----
+  function liste(titel, punkte, cls) {
+    const box = el("div", "detail-block " + (cls || ""));
+    box.append(el("h3", null, titel));
+    const ul = el("ul", "punkte");
+    punkte.forEach((p) => ul.append(el("li", null, p)));
+    box.append(ul);
+    return box;
+  }
+
+  function videoKarte(v) {
+    const k = el("figure", "video");
+    const knopf = el("button", "video-vorschau");
+    knopf.type = "button";
+    knopf.setAttribute("aria-label", "Video abspielen: " + v.titel);
+    const img = document.createElement("img");
+    img.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg";
+    img.alt = "";
+    img.loading = "lazy";
+    knopf.append(img, el("span", "play", "▶"));
+    knopf.addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?autoplay=1&rel=0";
+      f.title = v.titel;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      knopf.replaceWith(f);
+    });
+    const cap = el("figcaption");
+    const a = el("a", null, "Auf YouTube öffnen");
+    a.href = "https://www.youtube.com/watch?v=" + v.id;
+    a.target = "_blank";
+    a.rel = "noopener";
+    cap.append(el("span", "sprache", v.sprache), document.createTextNode(" " + v.titel + " · "), a);
+    k.append(knopf, cap);
+    return k;
+  }
+
+  function detailZeigen(nr) {
+    const u = UEBUNGEN[nr];
+    const d = INHALTE[nr];
+    const sec = $("#detail");
+    sec.textContent = "";
+    if (!u || !d) { location.hash = ""; return; }
+
+    const zurueck = el("a", "zurueck", "← Zurück zu den Flugübungen");
+    zurueck.href = "#uebungen";
+    sec.append(zurueck);
+
+    const kopf = el("div", "detail-kopf");
+    kopf.append(el("span", "detail-nr", nr));
+    const tw = el("div");
+    tw.append(el("h2", null, u.name));
+    const meta = [];
+    if (phaseVonUebung[nr]) meta.push("Phase " + phaseVonUebung[nr]);
+    meta.push(KLASSEN_TEXT[u.klasse]);
+    tw.append(el("p", "detail-meta", meta.join(" · ")));
+    kopf.append(tw);
+    sec.append(kopf);
+
+    sec.append(el("p", "detail-ziel", d.ziel));
+    if (d.sicherheit) {
+      const s = el("div", "sicherheit");
+      s.append(el("b", null, "Sicherheit: "), document.createTextNode(d.sicherheit));
+      sec.append(s);
+    }
+
+    const grid = el("div", "karten-2");
+    grid.append(liste("Was dich erwartet", d.inhalte), liste("Was der Fluglehrer erwartet", d.erwartung, "erwartung"));
+    sec.append(grid);
+    sec.append(el("p", "hinweis-klein", "Die Erwartungen sind Richtwerte. Den genauen Standard legt dein Fluglehrer fest; Verfahren und Geschwindigkeiten gelten immer nach AFM/POH."));
+    if (d.vorbereitung) sec.append(liste("Vorbereitung", d.vorbereitung, "vorbereitung"));
+
+    if (d.skizze && SKIZZEN[d.skizze]) {
+      const fig = el("figure", "skizze");
+      const box = el("div");
+      box.innerHTML = SKIZZEN[d.skizze].svg; // eigene, statische SVG-Inhalte
+      fig.append(box, el("figcaption", null, SKIZZEN[d.skizze].titel + " (vereinfachte Skizze)"));
+      sec.append(el("h3", null, "Skizze"), fig);
+    }
+
+    if (d.videos && d.videos.length) {
+      sec.append(el("h3", null, "Videos"));
+      d.videos.forEach((v) => sec.append(videoKarte(v)));
+      sec.append(el("p", "hinweis-klein", "Externe Videos dienen der Veranschaulichung. Maßgeblich sind die Verfahren der DTO und das AFM/POH deines Schulflugzeugs."));
+    }
+
+    // Vor/Zurück
+    const idx = REIHENFOLGE.indexOf(nr);
+    const nav = el("div", "detail-nav");
+    if (idx > 0) { const a = el("a", null, "← " + REIHENFOLGE[idx - 1]); a.href = "#uebung/" + encodeURIComponent(REIHENFOLGE[idx - 1]); nav.append(a); }
+    nav.append(el("span"));
+    if (idx < REIHENFOLGE.length - 1) { const a = el("a", null, REIHENFOLGE[idx + 1] + " →"); a.href = "#uebung/" + encodeURIComponent(REIHENFOLGE[idx + 1]); nav.append(a); }
+    sec.append(nav);
+  }
+
+  // ---- Tabs & Navigation über die Adresse (#ablauf, #uebungen, #uebung/10B …) ----
+  function bereichZeigen(id, tabId) {
+    document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("aktiv", x.dataset.ziel === tabId));
+    document.querySelectorAll(".bereich").forEach((b) => b.classList.toggle("aktiv", b.id === id));
+    $("#eckdaten").hidden = id === "detail";
+  }
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h.startsWith("uebung/")) {
+      detailZeigen(h.slice(7));
+      bereichZeigen("detail", "uebungen");
+      window.scrollTo(0, 0);
+    } else if (["ablauf", "uebungen", "theorie", "regeln"].includes(h)) {
+      bereichZeigen(h, h);
+    } else {
+      bereichZeigen("ablauf", "ablauf");
+    }
+  }
+  document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => (location.hash = t.dataset.ziel)));
+  window.addEventListener("hashchange", route);
+  route();
 
   aktualisieren();
 })();

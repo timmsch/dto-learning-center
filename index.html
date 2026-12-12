@@ -44,6 +44,7 @@
 
     <section id="uebungen" class="bereich">
       <h2>Flugübungen</h2>
+      <p class="hinweis-klein">Tippe auf eine Übung, um Ziel, Inhalte, Erwartungen des Fluglehrers sowie Skizzen und Videos zu sehen.</p>
       <div class="filter">
         <input type="search" id="suche" placeholder="Übung suchen …" aria-label="Übung suchen">
         <select id="phasenfilter" aria-label="Nach Phase filtern"></select>
@@ -56,6 +57,8 @@
       </div>
       <p class="fussnote">Bei Erwerb von SEP(land) und TMG: mind. 3 h überwachter Alleinflug auf jeder Klasse, die Übungen „auf jeder Klasse“ auf beiden Klassen abschließen und je ein Prüfungsflug pro Klasse. Übungen 18C und 19 dürfen auf einem zugelassenen FSTD (BITD, FNPT I/II, FFS) durchgeführt werden – insgesamt bis zu 5 h.</p>
     </section>
+
+    <section id="detail" class="bereich" aria-live="polite"></section>
 
     <section id="theorie" class="bereich">
       <h2>Theorieunterricht</h2>
@@ -93,6 +96,8 @@
   </footer>
 
   <script src="data.js"></script>
+  <script src="inhalte.js"></script>
+  <script src="skizzen.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
