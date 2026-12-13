@@ -120,7 +120,7 @@ const KURS_NFQ = {
     { titel: "Lizenz und Berechtigung", punkte: [
       "Inhaber einer PPL(A) oder LAPL(A) – oder Flugschüler in einer laufenden PPL(A)/LAPL(A)-Ausbildung (die Ausbildung verlängert sich entsprechend)",
       "Klassenberechtigung für das verwendete Luftfahrzeug vor Beginn; Unterschiedsschulung oder Vertrautmachen abgeschlossen",
-      "LAPL(A)-Inhaber: vor den Nachtflügen PPL(A)-Übung 19 (Grundlagen Instrumentenflug) – auch im Simulator möglich",
+      "LAPL(A)-Inhaber: vor den Nachtflügen PPL(A)-Übung 19 (Grundlagen Instrumentenflug) mit mindestens 2 h – auch im Simulator möglich",
       "Vor dem ersten Nachtflug beherrscht (EASA AMC1 FCL.810(b) Ex 1–3, in der PPL-Ausbildung oder vorab bei Tag): Grundmanöver nach Instrumenten, Übergang vom Sicht- zum Instrumentenflug, Beenden ungewöhnlicher Fluglagen nach Instrumenten, Funknavigation nach Instrumenten (Standort, Kurs halten), Nutzung von Radarunterstützung",
       "Start direkt nach Abschluss der PPL-Ausbildung möglich",
     ] },
@@ -229,7 +229,7 @@ const KURS_NFQ = {
         "Funkverfahren und Radarinformationen",
         "Simulierter Einflug in Wolken auf der Strecke: plötzlicher Wechsel auf Instrumentenflug aus Geradeaus- und leichtem Kurvenflug",
         "Flug nach Instrumenten: Fluglage halten, leicht sinken, Umkehrkurven; Navigation mit VOR, NDB oder GNSS; ungewöhnliche Fluglagen erkennen und beenden",
-        "Überlandflug von mindestens 27 NM (50 km)",
+        "Mindestens 1 h Überland-Navigation mit einem Überlandflug von mindestens 27 NM (50 km)",
       ],
       erwartung: [
         "Vollständige Nachtflugplanung inkl. Kraftstoff, Ausweichplätzen, Sicherheitshöhen und Zielinformationen",
@@ -253,7 +253,7 @@ const KURS_NFQ = {
     ] },
     { titel: "Vor Beginn der Flugausbildung (EASA)", punkte: [
       "AMC1 FCL.810(b) Ex 1–3 müssen beherrscht sein – in der PPL-Ausbildung oder vorab bei Tag: Grundmanöver und ungewöhnliche Fluglagen nach Instrumenten, Übergang Sicht- auf Instrumentenflug, Funknavigation nach Instrumenten, Radarunterstützung.",
-      "Bei LAPL(A)-Inhabern vorab PPL-Übung 19 (laut DTO-Programm).",
+      "Bei LAPL(A)-Inhabern vorab PPL-Übung 19 (mind. 2 h, laut DTO-Programm).",
       "Theorieunterricht vor dem ersten Flug beginnen; Briefings und Debriefings vertiefen die Themen.",
     ] },
     { titel: "Typische Bedrohungen und Fehler bei Nacht", punkte: [
@@ -278,7 +278,7 @@ const KURS_NFQ = {
       "Abschluss: Bestätigung durch die DTO über die Flugbewertungen oder einen abschließenden Progress Check; Feststellung der Alleinflugreife nicht durch Fluglehrer mit eingeschränkten Rechten.",
     ] },
   ],
-  fiLektionenHinweis: "In Anlehnung an das Air-Pilots-Programm. Die Reihenfolge kann an örtliche Gegebenheiten angepasst werden.",
+  fiLektionenHinweis: "In Anlehnung an das Air-Pilots-Programm. Insgesamt mindestens 5 h Flugausbildung bei Nacht, davon mindestens 3 h am Doppelsteuer. Die Reihenfolge kann an örtliche Gegebenheiten angepasst werden. Zeiten sind Richtwerte.",
   fiLektionen: [
     { phase: "Theorie", lektionen: [
       ["G1", "Luftrecht und Betriebsverfahren: VFR-Minima, Luftraum und Dienste bei Nacht, Flugplatz- und Hindernisbefeuerung, Positionslichter und Ausweichregeln", "–", ""],
@@ -286,17 +286,18 @@ const KURS_NFQ = {
       ["G3", "Luftfahrzeugkunde: Instrumentensysteme und Fehler, Instrumenten-, Karten- und Notbeleuchtung", "–", ""],
       ["G4", "Flugplanung und Navigation: Karte für Cockpitbeleuchtung markieren, Sicht- und Funknavigation, Sicherheitshöhe", "–", ""],
       ["G5", "Meteorologie: Vereisung und Ausweichen, Boden- und Gradientwind, Strahlungsnebel und Hochnebel", "–", ""],
-      ["G6", "Notverfahren bei Nacht (DTO-Thema 6) und Zwischentest bzw. Fachgespräch", "–", ""],
+      ["G6", "Notverfahren bei Nacht (DTO-Thema 6) und Zwischentest bzw. Fachgespräch", "–", "gesamt mind. 5:00"],
     ] },
     { phase: "Flugausbildung", lektionen: [
       ["A1", "Nacht-Einweisung: Vorflugkontrolle mit Lampe, Rollen, Start ohne Horizont, Sichtflug mit Instrumenten-Scan, Strömungsabriss und ungewöhnliche Fluglagen, Standortbestimmung, Gleitwegdemonstration, Durchstarten, Platzrunde und Landung", "1, 2", "1:00"],
       ["A2", "Platzrunden und Notfälle: Triebwerksausfall nach dem Start, Landung ohne Klappen, Gleitanflug, Durchstarten, weitere Notverfahren", "1, 2", "1:00"],
       ["A3", "Allein: Platzrunden mit Landungen bis zum Stillstand (mind. 5), dazwischen zurückrollen – davor ggf. kurze Kontrollplatzrunden dual", "3", "1:30"],
       ["A4", "Überlandflug dual (mind. 27 NM): Planung inkl. Flugplan, Koppelnavigation, fremder Flugplatz, simulierter Wolkeneinflug, Notverfahren", "4, 2", "2:00"],
-    ], check: "Bestätigung des Abschlusses durch die DTO" },
+    ], check: "Bestätigung des Abschlusses durch die DTO (mind. 5 h, davon mind. 3 h Doppelsteuer)" },
   ],
   fi: {
     "1": {
+      dauer: "ca. 1–2 Lektionen",
       aufbau: [
         "Briefing: Nachtsehen und Dunkeladaption, Flugplatz- und Flugzeugbeleuchtung, Besonderheiten bei Start, Platzrunde und Landung.",
         "Rollen mit Erklärung der Befeuerung; Lichtercheck.",
@@ -313,6 +314,7 @@ const KURS_NFQ = {
       weiter: ["Sichere Platzrunden und Landungen mit und ohne Anflughilfe.", "Normale Manöver bei Nacht mit sicherem Instrumenten-Scan; Durchstarten; Strömungsabriss im Anfangsstadium und ungewöhnliche Fluglagen sicher beendet."],
     },
     "2": {
+      dauer: "in Lektionen eingebaut",
       aufbau: [
         "Simulierten Triebwerksausfall zuerst in der Platzrunde bzw. in Gleitreichweite des Flugplatzes üben, dann außerhalb.",
         "Simulierten Wolkeneinflug in sicherer Höhe auf dem Weg ins Übungsgebiet oder im Gegenanflug – nie im Quer- oder Endanflug.",
@@ -326,6 +328,7 @@ const KURS_NFQ = {
       weiter: ["Alle Notverfahren sicher und strukturiert durchgeführt.", "Schüler versteht den Umgang mit Notfällen in der Platzrunde und startet bei instabilem Anflug durch."],
     },
     "3": {
+      dauer: "ca. 0:45",
       aufbau: [
         "Vorher einige Platzrunden dual zur Kontrolle.",
         "Briefing: 5 Landungen bis zum Stillstand, Rückrollen, Grenzen für Wetter und Wind, Funkausfall, Abbruchkriterien.",
@@ -339,6 +342,7 @@ const KURS_NFQ = {
       weiter: ["Fünf sichere Landungen bis zum Stillstand im überwachten Alleinflug."],
     },
     "4": {
+      dauer: "mind. 1:00",
       aufbau: [
         "Planung gemeinsam am Boden: Route mit beleuchteten Leitlinien, Sicherheitshöhen, nachts geöffnete Ausweichplätze, Kraftstoff, Flugplan.",
         "Auf der Strecke: Sichtnavigation, dann Funknavigation und GNSS; Radarinformationen einholen.",
@@ -350,7 +354,7 @@ const KURS_NFQ = {
       ],
       fehler: ["Unzureichende Sicherheitshöhe", "Ausweichplatz nachts geschlossen", "Kopf zu lange im Cockpit"],
       tem: ["Mit IFR-Brille übernimmt der Fluglehrer die Luftraumbeobachtung.", "Keine Allein-Überlandflüge bei Nacht."],
-      weiter: ["Überlandflug von mindestens 27 NM auf STANDARD-Niveau.", "Schüler kennt seine Mindestwetter-Grenzen fürs Weiterfliegen und trifft im Flug sichere Entscheidungen."],
+      weiter: ["Mindestens 1 h Überland-Navigation mit 27 NM Überlandflug auf STANDARD-Niveau.", "Schüler kennt seine Mindestwetter-Grenzen fürs Weiterfliegen und trifft im Flug sichere Entscheidungen."],
     },
   },
 };

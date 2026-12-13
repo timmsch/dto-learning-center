@@ -10,6 +10,7 @@
 //   fehler   – typische Fehler des Flugschülers
 //   tem      – Threat & Error Management / Sicherheit
 //   weiter   – woran du erkennst, dass der Schüler weiter kann
+//   dauer    – Richtwert (optional)
 
 const FI_QUELLEN =
   "In Anlehnung an: The Honourable Company of Air Pilots – EASA PPL(A) Instructor's Lesson Guide (2018), PPL(A) Training Programme SEP/TMG (2019), LAPL(A) and Upgrade Training Programme (2019), Teaching Stalling, Teaching Forced Landings (2022), Teaching Navigation (2021), Unusual Attitude and Spin Recognition and Recovery Training (2022); EASA AMC1 FCL.210.A. Eigene, gekürzte Bearbeitung.";
@@ -72,7 +73,7 @@ const FI_GRUNDSAETZE = [
   {
     titel: "LAPL(A)-Inhaber (Aufstieg zur PPL)",
     punkte: [
-      "Verringerter Umfang nach Kapitel 1.3.4 des DTO-Programms, inklusive überwachtem Alleinflug, Allein-Überlandflug und dem 150-NM-Dreiecksflug.",
+      "Verringerter Umfang nach Kapitel 1.3.4 des DTO-Programms: mind. 10 h Ausbildung, davon 4 h überwachter Alleinflug mit 2 h Allein-Überland und dem 150-NM-Dreiecksflug.",
       "Schwerpunkt: Übungen 18 und 19 (Navigation inkl. Funknavigation, Instrumentenflug) sowie Wiederholung der übrigen Übungen auf Prüfungsniveau.",
       "Theorie wurde in der LAPL-Ausbildung bereits abgelegt – Inhalte zu Instrumenten und Funknavigation trotzdem auffrischen.",
     ],
@@ -93,7 +94,7 @@ const FI_GRUNDSAETZE = [
       "Notverfahren nur nach AFM/POH; keine Sicherungen ziehen; bei simulierten Notverfahren keine weiteren Personen an Bord.",
       "Triebwerk wird nicht absichtlich abgestellt; keine Außenlandungen; Notlandeübungen nur auf freigegebenen Feldern; Durchstarten unterhalb der Mindestflughöhe durch den Fluglehrer.",
       "Progress Checks B und C dürfen nicht von Fluglehrern mit eingeschränkten Rechten durchgeführt werden.",
-      "Alle Ausbildungsflüge mit Headset und Intercom; nicht mehr als 10 Platzrunden pro Flug.",
+      "Alle Ausbildungsflüge mit Headset und Intercom; Flüge (außer Überland) ca. 40–60 Minuten; nicht mehr als 10 Platzrunden pro Flug.",
     ],
   },
 ];
@@ -146,6 +147,7 @@ const FI = {
     weiter: ["Schüler führt die komplette Vorflugvorbereitung selbständig und zügig durch."],
   },
   "3": {
+    dauer: "ca. 0:30",
     aufbau: [
       "Kurzes Sicherheitsbriefing in und um das Flugzeug, einfache Notfall- und Evakuierungsinfos.",
       "Steuerübergabe-Verfahren erklären.",
@@ -161,6 +163,7 @@ const FI = {
     weiter: ["Schüler fühlt sich wohl und möchte weitermachen."],
   },
   "4": {
+    dauer: "2 Lektionen à ca. 0:45–1:00",
     aufbau: [
       "Teil 1: Bezugsfluglage (Horizontbild) festlegen; Hauptwirkung von Höhen-, Quer- und Seitenruder; Wirkung von Fahrt und Propellerstrahl; Nebenwirkungen; negatives Wendemoment und koordinierter Rudereinsatz.",
       "Prinzip „Lage wählen – halten – trimmen“ einführen.",
@@ -198,6 +201,7 @@ const FI = {
     weiter: ["Verfahren sitzt vor dem ersten Alleinflug."],
   },
   "6": {
+    dauer: "2 Lektionen à ca. 1:00",
     aufbau: [
       "Teil 1: Geradeausflug, dann Horizontalflug, dann beides zusammen bei konstanter Leistung; gezielt grobe und leichte Schiebeflugzustände zeigen.",
       "Lookout-Technik (Sektoren-Scan) lehren; Ablauf „Lookout – Lage – Instrumente“.",
@@ -270,6 +274,7 @@ const FI = {
     weiter: ["Schüler erkennt unbeabsichtigten Langsamflug und kehrt mit Leistung und richtiger Lage zur Normalfahrt zurück."],
   },
   "10B": {
+    dauer: "3 Lektionen à ca. 1:00",
     aufbau: [
       "Teil 1 (Reiseflugkonfiguration): HASELL lehren; Einleiten (Gas raus, mit Seitenruder geradehalten, Nase langsam anheben, trimmen); Anzeichen des beginnenden Strömungsabrisses (abnehmende Fahrt, weiche Ruder, hohe Nase, Überziehwarnung, leichtes Schütteln); Merkmale des vollen Strömungsabrisses (starkes Schütteln, Nase fällt, Sinken, evtl. abkippende Fläche).",
       "Teil 1 weiter: zuerst Beenden im Anfangsstadium (bei Warnung/Schütteln), dann Standard-Ausleitung aus dem vollen Strömungsabriss, dann Ausleiten ohne Leistung mit Übergang in Gleitflug. FREDA danach.",
@@ -290,6 +295,7 @@ const FI = {
     weiter: ["Schüler leitet aus allen geübten Konfigurationen im Anfangsstadium sofort, ausbalanciert und mit geringem Höhenverlust aus."],
   },
   "11": {
+    dauer: "ca. 1:00",
     aufbau: [
       "Am Boden die zentrale Stellung aller Ruder einüben („Zentralisieren“) – sie ist nicht die kräftefreie Trimmstellung.",
       "Ungewöhnliche Fluglagen zuerst: Nase hoch – Vollgas, Flächen gerade, dann Nase auf den Horizont; Nase tief – Gas raus, Flächen gerade, dann abfangen.",
@@ -322,6 +328,7 @@ const FI = {
     weiter: ["Sicherer Start bei normalen Bedingungen und klares Startbriefing."],
   },
   "13": {
+    dauer: "mehrere Lektionen à ca. 1:00",
     aufbau: [
       "Lektion 1: Standardplatzrunde und normale Landung – Abflug, Querabflug, Gegenanflug (Abstand, Bezugspunkte, Funk), Queranflug (Konfiguration, Sinkrate), Endanflug (stabil?), Abfangen (wohin schauen), Ausrollen, Touch-and-go.",
       "Lektion 2: Landung ohne Klappen (höhere Fahrt, längerer Endanflug, anderes Abfangen) und Gleitanflug (wo Gas raus, fester Bezugspunkt, Korrekturen mit Klappen/Kurven/Slip, Fahrtkontrolle).",
@@ -355,6 +362,7 @@ const FI = {
     weiter: ["Alle Platzrunden-Notfälle gelehrt, geübt und im Ausbildungsnachweis abgezeichnet."],
   },
   "14": {
+    dauer: "Alleinflug ca. 0:20",
     aufbau: [
       "Vorher prüfen: Progress Check B bestanden, Medical Klasse 2 oder 1, Funkzeugnis, Mindestalter 16, Ausbildungsnachweis vollständig, Notfälle abgezeichnet.",
       "Wetter und Verkehr müssen passen; Sicht und Wolken laut DTO-Minima; Ausweichmöglichkeit bei Pistensperrung.",
@@ -369,9 +377,10 @@ const FI = {
     ],
     fehler: ["Ohne Fluglehrer anderes Flugverhalten (leichteres Flugzeug, steigt besser) – vorher ansprechen"],
     tem: ["Keine Passagiere, kein Sondersichtflug; Funkausfallverfahren sitzt."],
-    weiter: ["Erster Alleinflug sicher durchgeführt; danach Festigung der Platzrunden im Alleinflug (Phase 3)."],
+    weiter: ["Erster Alleinflug sicher durchgeführt; Platzrunden-Festigung allein (ca. 3 h laut Phase 3)."],
   },
   "15": {
+    dauer: "ca. 1:00",
     aufbau: [
       "Wiederholung 30°-Kurven; Steilkurven 45° horizontal und im Sinkflug.",
       "Kurven nach Magnetkompass (simulierter Kurskreiselausfall).",
@@ -388,6 +397,7 @@ const FI = {
     weiter: ["45° ± 5°, Höhe ± 150 ft, sicheres Ausleiten aus Spiralsturz und Strömungsabriss in der Kurve."],
   },
   "16": {
+    dauer: "2 Lektionen à ca. 1:00",
     aufbau: [
       "Langes Briefing: Ziel (sichere Landung, von der alle weggehen), Feldwahl, Gleitstrecke, Sinkflugplan mit Schlüsselpositionen, Checks und Wiederanlassversuch, Funk, Endanflug, Maßnahmen nach der Landung, typische Fehler.",
       "Auf dem Weg ins Übungsgebiet: Feldwahl beibringen (Wind, Größe/Form, Neigung, Oberfläche, Hindernisse, Sonne, Zugang).",
@@ -409,6 +419,7 @@ const FI = {
     weiter: ["Strukturierter Ablauf mit sicherer Erreichbarkeit des Feldes aus verschiedenen Höhen und Lagen."],
   },
   "17": {
+    dauer: "ca. 1:00",
     aufbau: [
       "Gründe besprechen: Wetterverschlechterung, Dunkelheit, Kraftstoffmangel, Orientierungsverlust, technische Probleme.",
       "Schlechtwetterkonfiguration (langsamer sicherer Reiseflug mit Klappen) fliegen.",
@@ -426,8 +437,9 @@ const FI = {
     weiter: ["Sichere Entscheidung und strukturierte Durchführung bis zur Abbruchhöhe."],
   },
   "18A": {
+    dauer: "mehrere Lektionen (Dual 1–3, Alleinflüge, Dreiecksflug)",
     aufbau: [
-      "Dual 1: kurze Dreiecksstrecke gemeinsam planen; Karte vorbereiten, Fixpunkte alle 6–9 Minuten wählen.",
+      "Dual 1: Dreiecksstrecke von ca. 1 h (Schenkel 15–20 min) gemeinsam planen; Karte vorbereiten, Fixpunkte alle 6–9 Minuten wählen.",
       "In der Luft: am Startpunkt WHAT-Check (Wetter voraus, Heading, Altitude, Time), Uhr starten, Grobfehlerkontrolle; Karte weg und Schüler fliegen lassen; ca. 2 Minuten vor dem Fix übernehmen und Fixieren lehren (Uhr – Karte – Boden, große vor kleinen Merkmalen); Kurs und ETA korrigieren.",
       "Zweiter Schenkel: Schüler navigiert, Fluglehrer fliegt; dritter Schenkel: Schüler macht beides.",
       "Dual 2: Ausweichen vor Hindernis/Wetter (Dog-Leg) und Umleitung zu einem neuen Ziel im Flug planen.",
@@ -446,6 +458,7 @@ const FI = {
     weiter: ["Progress Check C: selbständige Flugvorbereitung, Flugplan, Funk, Tanken, Umplanung/Abbruch in jeder Flugphase."],
   },
   "18B": {
+    dauer: "ca. 1:00 (+ ggf. Navigation bei schlechter Sicht)",
     aufbau: [
       "Langsamer sicherer Reiseflug und Beenden eines beginnenden Strömungsabrisses darin wiederholen.",
       "Checks vor dem Sinken in geringe Höhe; Navigation in geringer Höhe (Merkmale mit Höhenausdehnung, Sicht durch Gelände eingeschränkt).",
@@ -462,6 +475,7 @@ const FI = {
     weiter: ["Sichere Entscheidungen und kontrollierter Flug in geringer Höhe; saubere Schlechtwetterplatzrunde."],
   },
   "18C": {
+    dauer: "ca. 1:00 je Thema (VOR/NDB/DME bzw. GNSS)",
     aufbau: [
       "Gutes Bodenbriefing zu den Anzeigen – sonst wird es in der Luft langwierig.",
       "VOR: einstellen, identifizieren, Radial bestimmen, Standort aus zwei VORs, Radial abfangen und halten TO/FROM, Überflug.",
@@ -472,7 +486,7 @@ const FI = {
     tipps: [
       "Kurse fliegen, um die Anzeige zu erreichen – nicht der Nadel hinterherjagen.",
       "Funknavigation ergänzt die Sichtnavigation unter VFR – Lookout geht vor.",
-      "Kann auf einem zugelassenen FSTD durchgeführt werden.",
+      "Kann auf einem zugelassenen FSTD durchgeführt werden (max. 5 h insgesamt).",
       "Inhalt richtet sich nach der Ausrüstung: CDI, HSI, RMI, bewegte Karte – nur trainieren, was im Flugzeug vorhanden ist.",
     ],
     fehler: ["Sender nicht identifiziert", "Kopf im Cockpit", "Blindes Vertrauen ins GPS"],
@@ -480,6 +494,7 @@ const FI = {
     weiter: ["Standortbestimmung mit VOR/GNSS und sinnvolle Nutzung zur Bestätigung der Sichtnavigation."],
   },
   "19": {
+    dauer: "2–3 Lektionen à ca. 1:00",
     aufbau: [
       "Lektion 1: Sinnestäuschungen; Instrumentenkunde und Fluglageflug mit dem künstlichen Horizont; Grundmanöver (Geradeaus, Steigen, Sinken, Standardkurven); einfache ungewöhnliche Fluglagen; 180°-Umkehrkurve bei simuliertem Wolkeneinflug.",
       "Lektion 2: selektiver Radial-Scan festigen, Leistung auf Prüfungsniveau.",
