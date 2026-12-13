@@ -167,8 +167,8 @@
       const k = el("div", "karte");
       k.append(el("h3", null, g.titel));
       if (g.faecher) {
-        const ul = el("ul", "stunden");
-        g.faecher.forEach((f) => { const li = el("li"); li.append(el("span", null, f.fach), el("b", null, f.h + " h")); ul.append(li); });
+        const ul = el("ul", "punkte");
+        g.faecher.forEach((f) => ul.append(el("li", null, f.fach)));
         k.append(ul);
       } else {
         const ul = el("ul", "punkte");
@@ -177,7 +177,7 @@
       }
       tg.append(k);
     });
-    $("#theorie-summe").textContent = K.theorie.summe;
+    $("#theorie-summe").textContent = "";
     $("#theorie-phasen-titel").textContent = K.theorie.phasenTitel;
     const tp = leeren("#theorie-phasen");
     K.ablauf.filter((s) => s.typ === "phase").forEach((p) => {
@@ -236,11 +236,11 @@
       const wrap = el("div", "tabelle-wrap fi-tab");
       const t = el("table", "tabelle");
       const th = el("tr");
-      ["Lektion", "Inhalt", "Übung", "Zeit"].forEach((h) => th.append(el("th", null, h)));
+      ["Lektion", "Inhalt", "Übung"].forEach((h) => th.append(el("th", null, h)));
       const thead = document.createElement("thead");
       thead.append(th);
       const tb = document.createElement("tbody");
-      ph.lektionen.forEach(([nr, titel, ueb, zeit]) => {
+      ph.lektionen.forEach(([nr, titel, ueb]) => {
         const tr = el("tr");
         const tdU = el("td");
         ueb.split(",").map((x) => x.trim()).forEach((x, i) => {
@@ -248,7 +248,7 @@
           if (K.fi[x]) { const a = el("a", null, x); a.href = fiLink(x); tdU.append(a); }
           else tdU.append(document.createTextNode(x));
         });
-        tr.append(el("td", "nr", nr), el("td", null, titel), tdU, el("td", "zeit", zeit));
+        tr.append(el("td", "nr", nr), el("td", null, titel), tdU);
         tb.append(tr);
       });
       t.append(thead, tb);
@@ -364,7 +364,6 @@
     tw.append(el("h2", null, u.name));
     const meta = ["Fluglehrer-Hinweise", K.kurz];
     if (phaseVonUebung[nr]) meta.push(phasenName(phaseVonUebung[nr]));
-    if (f.dauer) meta.push(f.dauer);
     if (u.ref) meta.push("EASA: " + u.ref);
     tw.append(el("p", "detail-meta", meta.join(" · ")));
     kopf.append(tw);
@@ -386,7 +385,7 @@
   function bereichZeigen(id, tabId) {
     document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("aktiv", x.dataset.ziel === tabId));
     document.querySelectorAll(".bereich").forEach((b) => b.classList.toggle("aktiv", b.id === id));
-    $("#eckdaten").hidden = ["detail", "fidetail", "fluglehrer"].includes(id);
+    $("#eckdaten").hidden = id !== "ablauf";
   }
 
   function route() {

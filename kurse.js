@@ -11,7 +11,7 @@ const KURS_PPL = {
   phasenWort: "Phase",
   ablauf: ABLAUF,
   ablaufFussnote: "Die Phasenzeiten gelten mit einer Toleranz von 15 %, solange 45 h gesamt, 25 h Doppelsteuer, 10 h Alleinflug und 5 h Allein-Überland eingehalten werden. Sprechfunk wird in allen Phasen geübt.",
-  uebungenFussnote: "Bei Erwerb von SEP(land) und TMG: mind. 3 h überwachter Alleinflug auf jeder Klasse, die Übungen „auf jeder Klasse“ auf beiden Klassen abschließen und je ein Prüfungsflug pro Klasse. Übungen 18C und 19 dürfen auf einem zugelassenen FSTD (BITD, FNPT I/II, FFS) durchgeführt werden – insgesamt bis zu 5 h.",
+  uebungenFussnote: "Bei Erwerb von SEP(land) und TMG: überwachter Alleinflug auf jeder Klasse, die Übungen „auf jeder Klasse“ auf beiden Klassen abschließen und je ein Prüfungsflug pro Klasse. Übungen 18C und 19 dürfen auf einem zugelassenen FSTD (BITD, FNPT I/II, FFS) durchgeführt werden.",
   theorie: {
     gruppen: [
       { titel: "Gemeinsame Fächer", faecher: THEORIE.gemeinsam },
@@ -29,7 +29,7 @@ const KURS_PPL = {
   fiGrundsaetze: FI_GRUNDSAETZE,
   fiLektionen: FI_LEKTIONEN,
   fiQuellen: FI_QUELLEN,
-  fiLektionenHinweis: "Lektionen nach dem Air-Pilots-Programm, geordnet nach den Phasen und Progress Checks des DTO-Programms. Zeiten sind Richtwerte.",
+  fiLektionenHinweis: "Lektionen nach dem Air-Pilots-Programm, geordnet nach den Phasen und Progress Checks des DTO-Programms.",
 };
 
 KURS_NFQ.bewertung = BEWERTUNG;
