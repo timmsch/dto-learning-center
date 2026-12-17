@@ -77,13 +77,13 @@ jobs:
             echo "::warning::STRATO_KNOWN_HOSTS fehlt – Host-Key wird ungeprüft per ssh-keyscan übernommen"
             ssh-keyscan -p 22 -H "$HOST" >> ~/.ssh/known_hosts
           fi
-          if [ -n "$PROBE" ]; then ANLEGEN=""; else ANLEGEN="mkdir -p -f \"$ZIEL\";"; fi
+          if [ -n "$PROBE" ]; then ANLEGEN=""; else ANLEGEN="mkdir -p -f $ZIEL;"; fi
           lftp --env-password -u "$SFTP_USER" "sftp://$HOST" -e "
             set cmd:fail-exit yes;
             set net:max-retries 2;
             set net:timeout 20;
             $ANLEGEN
-            mirror --reverse --verbose --no-perms $PROBE site/ \"$ZIEL/\";
+            mirror --reverse --verbose --no-perms $PROBE site/ $ZIEL/;
             bye"
 
       - name: Seite prüfen
