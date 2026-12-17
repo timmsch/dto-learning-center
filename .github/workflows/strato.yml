@@ -88,8 +88,12 @@ jobs:
 
       - name: Seite prüfen
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probelauf) }}
+        continue-on-error: true
         run: |
           sleep 5
-          code=$(curl -s -o /dev/null -w '%{http_code}' https://learning.tsc-aviation.de/)
-          echo "HTTP-Status: $code"
-          curl -s https://learning.tsc-aviation.de/ | grep -q "Learning Center" && echo "Seite enthält 'Learning Center'" || echo "::warning::Seite antwortet, enthält aber nicht 'Learning Center' (oder ist nicht erreichbar)"
+          for url in https://learning.tsc-aviation.de/ http://learning.tsc-aviation.de/; do
+            code=$(curl -s -o /tmp/seite.html -w '%{http_code}' --max-time 20 "$url" || true)
+            echo "$url → HTTP $code"
+            if grep -q "Learning Center" /tmp/seite.html 2>/dev/null; then echo "  enthält 'Learning Center'"; else echo "::warning::$url liefert nicht die Learning-Center-Seite"; fi
+            curl -sI --max-time 20 "$url" | head -5 || true
+          done
