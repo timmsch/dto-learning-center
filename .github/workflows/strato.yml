@@ -1,4 +1,4 @@
-# Veröffentlicht das Learning Center per SFTP auf den STRATO-Webspace (learning.tsc-aviation.de).
+# Veröffentlicht das Learning Center per SFTP auf den STRATO-Webspace (tsc-aviation.de/learning).
 #
 # Benötigte Repository-Secrets (Settings → Secrets and variables → Actions):
 #   STRATO_SFTP_HOST      personalisierter Servername, z. B. 50xxxxxx03.ssh.w2.strato.hosting
@@ -91,7 +91,7 @@ jobs:
         continue-on-error: true
         run: |
           sleep 5
-          for url in https://learning.tsc-aviation.de/ http://learning.tsc-aviation.de/; do
+          for url in https://tsc-aviation.de/learning/ http://tsc-aviation.de/learning/; do
             code=$(curl -s -o /tmp/seite.html -w '%{http_code}' --max-time 20 "$url" || true)
             echo "$url → HTTP $code"
             if grep -q "Learning Center" /tmp/seite.html 2>/dev/null; then echo "  enthält 'Learning Center'"; else echo "::warning::$url liefert nicht die Learning-Center-Seite"; fi

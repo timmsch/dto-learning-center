@@ -27,7 +27,7 @@ Settings → Pages → Source: „Deploy from a branch“ → Branch `main`, Ord
 
 Das Ausbildungshandbuch selbst liegt bewusst **nicht** in diesem Repository.
 
-## Veröffentlichung bei STRATO (learning.tsc-aviation.de)
+## Veröffentlichung bei STRATO (tsc-aviation.de/learning)
 
 Bei jedem Push auf `main` lädt die GitHub Action `.github/workflows/strato.yml` die Seitendateien per SFTP auf den STRATO-Webspace. Auf dem Server wird nichts gelöscht.
 
@@ -38,7 +38,7 @@ Einmalig einrichten unter Settings → Secrets and variables → Actions:
 | `STRATO_SFTP_HOST` | Servername aus dem STRATO-Kundenlogin (»Datenbanken und Webspace« → »SFTP & SSH«) |
 | `STRATO_SFTP_USER` | SFTP-Benutzername |
 | `STRATO_SFTP_PASSWORD` | Passwort des SFTP-Zugangs |
-| `STRATO_ZIELORDNER` | Ordner, auf den die Subdomain zeigt, relativ zum Startverzeichnis (z. B. `learning`) |
+| `STRATO_ZIELORDNER` | Unterordner `learning` im Ordner der Domain tsc-aviation.de, relativ zum Startverzeichnis (z. B. `learning` oder `tsc-aviation/learning`) |
 | `STRATO_KNOWN_HOSTS` | empfohlen: Host-Key des Servers (`ssh-keyscan <host>`) |
 
 Erster Start: Actions → „Auf STRATO veröffentlichen“ → Run workflow (Probelauf ist vorausgewählt).
