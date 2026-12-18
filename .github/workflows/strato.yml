@@ -4,7 +4,6 @@
 #   STRATO_SFTP_HOST      personalisierter Servername, z. B. 50xxxxxx03.ssh.w2.strato.hosting
 #   STRATO_SFTP_USER      SFTP-Benutzername, z. B. su15xxx9
 #   STRATO_SFTP_PASSWORD  Passwort des SFTP-Zugangs
-#   STRATO_ZIELORDNER     Ordner der Subdomain auf dem Webspace, relativ zum Startverzeichnis des Zugangs, z. B. learning
 #   STRATO_KNOWN_HOSTS    (empfohlen) Host-Key des Servers im known_hosts-Format – ohne ihn wird der Schlüssel beim Start abgefragt
 #
 # Es werden nur die Seitendateien hochgeladen. Auf dem Webspace wird nichts gelöscht.
@@ -29,6 +28,10 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # Zielordner auf dem Webspace, relativ zum Startverzeichnis des SFTP-Zugangs (Domain tsc-aviation.de → Ordner DE)
+  ZIELORDNER: DE/learning
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -47,7 +50,7 @@ jobs:
           HOST: ${{ secrets.STRATO_SFTP_HOST }}
           SFTP_USER: ${{ secrets.STRATO_SFTP_USER }}
           PASS: ${{ secrets.STRATO_SFTP_PASSWORD }}
-          ZIEL: ${{ secrets.STRATO_ZIELORDNER }}
+          ZIEL: ${{ env.ZIELORDNER }}
         run: |
           fehlt=0
           for v in HOST SFTP_USER PASS ZIEL; do
@@ -67,7 +70,7 @@ jobs:
           SFTP_USER: ${{ secrets.STRATO_SFTP_USER }}
           KNOWN_HOSTS: ${{ secrets.STRATO_KNOWN_HOSTS }}
           LFTP_PASSWORD: ${{ secrets.STRATO_SFTP_PASSWORD }}
-          ZIEL: ${{ secrets.STRATO_ZIELORDNER }}
+          ZIEL: ${{ env.ZIELORDNER }}
           PROBE: ${{ github.event_name == 'workflow_dispatch' && inputs.probelauf && '--dry-run' || '' }}
         run: |
           mkdir -p ~/.ssh
