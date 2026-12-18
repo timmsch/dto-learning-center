@@ -101,10 +101,9 @@
 
     // Zeitleiste
     const zl = leeren("#zeitleiste");
-    K.ablauf.forEach((s, idx) => {
+    K.ablauf.forEach((s) => {
       const li = el("li", "station " + s.typ);
       const det = document.createElement("details");
-      if (idx === 0) det.open = true;
       const sum = document.createElement("summary");
       const istPhase = s.typ === "phase";
       const marke = el("span", "marke", istPhase ? String(s.nr) : s.buchstabe);
